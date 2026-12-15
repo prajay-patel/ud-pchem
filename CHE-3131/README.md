@@ -1,0 +1,73 @@
+# Physical Chemistry Interactive Notebook Series (Engel & Reid, 4th ed.)
+
+Built for ChemCompute JupyterHub (JupyterLab + jupyterlab-myst). Each topic has its own folder containing `Student.ipynb`. The instructor keys (completed code and model responses) are kept out of this public repository.
+
+| # | Notebook | Engel & Reid 4th ed. | Built from |
+|---|---|---|---|
+| T1 | Gas Laws: Ideal and van der Waals Gases | Thermo Ch. 1, 7 | Gas_Laws (Student Version) |
+| T2 | Isothermal vs. Adiabatic Processes and the Carnot Cycle | Thermo Ch. 2, 5 | Adiabatic – Gas Laws |
+| T3 | Kinetic Theory of Gases: Maxwell–Boltzmann | Thermo Ch. 16 (13) | Kinetic_Theory_Gases |
+| T4 | Elementary Kinetics: Half-Lives, Lifetimes, Order | Thermo Ch. 18 | Kinetics_Notebook |
+| Q1 | Waves, Standing Waves, and Matter Waves | Quantum Ch. 1–2 | Wavefunctions |
+| Q2 | Particle in a Box (1D, 2D, 3D) | Quantum Ch. 4–5 | Particle_In_a_Box_Interactive + PIB_3D_HW |
+| Q3 | Quantum Harmonic Oscillator | Quantum Ch. 7 | Quantum_Harmonic_Oscillator |
+| Q4 | Rigid Rotor and Spherical Harmonics | Quantum Ch. 7 | Spherical_Harmonics |
+| Q5 | Rotational Spectroscopy | Quantum Ch. 8 | RotationalSpectroscopy |
+| Q6 | Hydrogen Atom: Radial Functions and Orbitals | Quantum Ch. 9 | Radial_Wave_Functions + Spherical_Harmonics |
+| Q7 | Variational Method: H Atom → H₂ | Quantum Ch. 10, 12 | variational |
+| Q8 | MO Diagrams of Diatomics (Psi4) | Quantum Ch. 12 (15) | MO_Plots |
+
+## Homework notebook problems
+
+Six notebooks now end with a **Homework notebook problem** part. These are larger, higher-weighted problems built on the CHE 3331 homework sets. The point total for each part counts its 💻 Your turn code (graded on completion and on passing self-checks) plus its ❓ written questions (the point values are shown in each question title).
+
+| Notebook | New part | HW problems used | Points |
+|---|---|---|---|
+| T1 Gas Laws | Part 5: state functions | HW 1 #5 (partial derivatives of f(x,y), checked numerically), #6 (vdW mixed partials), #7 (critical constants: students write Vc, Tc, Pc as functions, and the notebook tests their properties) | 3 |
+| T2 Isothermal vs. Adiabatic | Part 4: what does work look like? | HW 1 #3, #4: staged irreversible vs. reversible expansion explorer; hand answers checked against students' own numerical integration | 3 |
+| Q2 Particle in a Box | Part 4: probabilities and expectation values | HW 5 #8 (shaded-probability explorer, then students write the fill_between plot), #6 (⟨x²⟩, ⟨p²⟩ for Ax(L−x) with a visual expectation-value explorer), #4 (superposition: measurement-statistics explorer) | 6 |
+| Q4 Rigid Rotor | Part 3: homework notebook problems | HW 5 #7 (benzene as a particle on a ring: term diagram and λ), HW 6 #3 (real d orbitals from Y₂^±2) | 4 |
+| Q6 Hydrogen Atom | Part 4: radial functions, penetration and spectra | HW 6 #6 (4s–4f R and r²R² plots; penetration measured as cumulative probability), #2 (node table in pandas), #1 (2pₓ r_mp, ⟨r⟩, ⟨r²⟩), #4 (series explorer and a linear fit to find the series limit and IE) | 7 |
+| Q8 MO Diagrams | Part 4: secular determinants, Walsh diagrams and symmetry | HW 7 #3 (HF secular equations with `scipy.linalg.eigh(H, S)`, plus an explorer for H_HF, S and ΔE), #2 (H₃⁺ vs. H₃⁻ Walsh diagram from a Hückel model), #1 (BeH₂ overlap explorer and table). Part 3 Your turn 3 already covers the CO diagram in #4. | 7 |
+
+Not adapted: HW 6 #5 (term symbols) and HW 7 #5 (study sheets).
+
+## Course scripts (`scripts/`) and the GitHub repository
+
+The interactive plots, self-checks and helper functions are no longer in the notebooks. Each notebook has a **Load Course Scripts** cell that downloads two files from the course GitHub repository (if they aren't already in the folder) and runs them with `%run`:
+
+- `pchem_common.py`: plot style, `plot_note()`, the `interact()` fallback, and the self-check functions.
+- one script per notebook (for example `q6_hydrogen_atom.py`): that notebook's `explore_...()` and `check_...()` functions.
+
+Students see one line per interactive cell (`explore_series()`) and one line at the end of each exercise (`check_4_5()`).
+
+**Setup:** the loader cells already point at this repository,
+`https://raw.githubusercontent.com/prajay-patel/ud-pchem/main/CHE-3131/scripts/`, so the scripts download automatically once this folder is on the `main` branch. If ChemCompute JupyterHub can't reach raw.githubusercontent.com, upload the `scripts/` files into the same folder as the notebook instead. The loader skips the download when a file is already there. The scripts contain no solutions, so they are safe to publish.
+
+## How the self-checks work now
+
+The checks no longer print expected values, so students can't copy an answer from a ❌ message. There are three kinds:
+- **Consistency checks** (`check_consistency`): compare the student's *hand* answer from the paper homework with the student's *own* code result. Both have to agree, and neither is revealed.
+- **Property checks** (`check_property`, `check_derivative`, `check_function`): test whether the student's result behaves correctly (normalization, a finite-difference derivative, matching a hidden reference function at test points, a straight-line fit with slope R_H, and so on).
+- **Hidden-value checks** (`check_value`, `check_hidden`): print only ✅ or ❌. The reference values are in the script, not the notebook.
+
+The scripts are readable Python, so a determined student could still find a reference value. The checks guide students rather than secure the answers; the points come from the written responses and the hand work.
+
+**Requirements:** numpy, scipy, matplotlib, pandas, ipywidgets. Q8 also needs psi4, which is available on ChemCompute JupyterHub. The spherical-harmonic code works with both old (`sph_harm`) and new (`sph_harm_y`) SciPy.
+
+**Formatting** follows the department's PChem lab notebooks:
+- an Overview listing Science Questions and Programming Objectives;
+- a {hint} Background block;
+- Import Packages and Load Course Scripts cells;
+- Part / section numbering;
+- ✏️ Exercise, 🐍 Note, and ❓ Question / 📝 Student Response boxes;
+- Key Points at the end.
+
+Plots have no titles. Information goes in text boxes inside the plot window (`plot_note()`), and all labels use mathtext for subscripts and superscripts.
+
+**Each notebook contains:**
+- 🎛️ **Explore** cells: ipywidgets sliders and dropdowns. Without ipywidgets, each plot is drawn once with default values.
+- 💻 **Your turn** cells: students replace `...` with their own code. Self-check cells print ✅ (correct), ❌ (with a hint) or ⏳ (not started). Plots that depend on a student's code wait until that code works, so "Run All" never crashes.
+- ✍️ **Answer boxes** in MyST admonitions. ⭐ marks optional *Going further* questions for stronger or upper-level students.
+
+**Testing:** every notebook was run top to bottom in both versions, with the scripts loaded, using Psi4 1.11 and SciPy 1.17. In the instructor keys every check passes, and the unedited student versions run without errors (every check shows ⏳).

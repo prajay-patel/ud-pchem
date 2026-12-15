@@ -1,0 +1,5 @@
+# Keep answer keys out of this public repository
+*Instructor-Key*.ipynb
+*_KEY.ipynb
+.ipynb_checkpoints/
+__pycache__/
