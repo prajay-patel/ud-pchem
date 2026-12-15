@@ -1,2 +1,16 @@
 # ud-pchem
 Physical Chemistry at the University of Dallas
+
+Interactive Jupyter notebooks for the physical chemistry lecture sequence. The lab notebooks live in the separate CHE-3131 and CHE-3132 lab repositories.
+
+| Folder | Course | Contents |
+|---|---|---|
+| [`CHE-3131/`](CHE-3131/) | CHE 3131/3331: thermodynamics, quantum, statistical mechanics | 12 topic notebooks (T1–T4 thermo/kinetics, Q1–Q8 quantum) and the course scripts in `scripts/` that the notebooks download at run time |
+| [`CHE-3132/Homework-Notebooks/`](CHE-3132/Homework-Notebooks/) | CHE 3132/3332: kinetics, phase equilibria, solutions and materials, symmetry, group theory, spectroscopy | 9 homework companion notebooks |
+| [`CHE-3132/Computational-Chemistry/`](CHE-3132/Computational-Chemistry/) | Computational chemistry | Basis sets, ab initio methods and DFT notebooks (Psi4 or ChemCompute), plus the scripts that build them |
+
+Each folder has its own README with topics, requirements and run instructions. Only student versions are published here; instructor keys are kept elsewhere.
+
+## Running the notebooks
+
+Open a notebook in JupyterLab, ChemCompute JupyterHub or Google Colab and run the cells from the top with **Shift + Enter**. Most notebooks need `numpy`, `scipy`, `pandas`, `matplotlib` and `ipywidgets`; the symmetry notebooks also need `ase`, and the MO and computational chemistry notebooks use `psi4`. The boxed text uses MyST admonitions, which render with the `jupyterlab-myst` extension.
