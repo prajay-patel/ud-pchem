@@ -1,18 +1,16 @@
 # Physical Chemistry Interactive Notebook Series (Engel & Reid, 4th ed.)
 
-Built for ChemCompute JupyterHub (JupyterLab + jupyterlab-myst). Each topic has its own folder containing `Student.ipynb`. The instructor keys (completed code and model responses) are kept out of this public repository.
+Built for ChemCompute JupyterHub (JupyterLab + jupyterlab-myst). The kinetics (T4) and rotational spectroscopy (Q5) notebooks from this series now live in [`CHE-3332/Topic-Notebooks/`](../CHE-3332/Topic-Notebooks/). Each topic has its own folder containing `Student.ipynb`. The instructor keys (completed code and model responses) are kept out of this public repository.
 
 | # | Notebook | Engel & Reid 4th ed. | Built from |
 |---|---|---|---|
 | T1 | Gas Laws: Ideal and van der Waals Gases | Thermo Ch. 1, 7 | Gas_Laws (Student Version) |
 | T2 | Isothermal vs. Adiabatic Processes and the Carnot Cycle | Thermo Ch. 2, 5 | Adiabatic – Gas Laws |
 | T3 | Kinetic Theory of Gases: Maxwell–Boltzmann | Thermo Ch. 16 (13) | Kinetic_Theory_Gases |
-| T4 | Elementary Kinetics: Half-Lives, Lifetimes, Order | Thermo Ch. 18 | Kinetics_Notebook |
 | Q1 | Waves, Standing Waves, and Matter Waves | Quantum Ch. 1–2 | Wavefunctions |
 | Q2 | Particle in a Box (1D, 2D, 3D) | Quantum Ch. 4–5 | Particle_In_a_Box_Interactive + PIB_3D_HW |
 | Q3 | Quantum Harmonic Oscillator | Quantum Ch. 7 | Quantum_Harmonic_Oscillator |
 | Q4 | Rigid Rotor and Spherical Harmonics | Quantum Ch. 7 | Spherical_Harmonics |
-| Q5 | Rotational Spectroscopy | Quantum Ch. 8 | RotationalSpectroscopy |
 | Q6 | Hydrogen Atom: Radial Functions and Orbitals | Quantum Ch. 9 | Radial_Wave_Functions + Spherical_Harmonics |
 | Q7 | Variational Method: H Atom → H₂ | Quantum Ch. 10, 12 | variational |
 | Q8 | MO Diagrams of Diatomics (Psi4) | Quantum Ch. 12 (15) | MO_Plots |
