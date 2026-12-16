@@ -5,8 +5,9 @@ Interactive Jupyter notebooks for the physical chemistry lecture sequence. The l
 
 | Folder | Course | Contents |
 |---|---|---|
-| [`CHE-3331/`](CHE-3331/) | CHE 3331: thermodynamics, quantum, statistical mechanics | 12 topic notebooks (T1–T4 thermo/kinetics, Q1–Q8 quantum) and the course scripts in `scripts/` that the notebooks download at run time |
+| [`CHE-3331/`](CHE-3331/) | CHE 3331: thermodynamics, gas laws, quantum, MO theory | 10 topic notebooks (T1–T3 gas laws, engines and kinetic theory; Q1–Q4 and Q6–Q8 quantum and MO theory) and the course scripts in `scripts/` that the notebooks download at run time |
 | [`CHE-3332/Homework-Notebooks/`](CHE-3332/Homework-Notebooks/) | CHE 3332: kinetics, phase equilibria, solutions and materials, symmetry, group theory, spectroscopy | 9 homework companion notebooks |
+| [`CHE-3332/Topic-Notebooks/`](CHE-3332/Topic-Notebooks/) | CHE 3332 | T4 elementary kinetics and Q5 rotational spectroscopy, with their course scripts |
 | [`CHE-3332/Computational-Chemistry/`](CHE-3332/Computational-Chemistry/) | Computational chemistry | Basis sets, ab initio methods and DFT notebooks (Psi4 or ChemCompute), plus the scripts that build them |
 
 Each folder has its own README with topics, requirements and run instructions. Only student versions are published here; instructor keys are kept elsewhere.
