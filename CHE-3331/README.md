@@ -14,6 +14,7 @@ Built for ChemCompute JupyterHub (JupyterLab + jupyterlab-myst). The kinetics (T
 | Q6 | Hydrogen Atom: Radial Functions and Orbitals | Quantum Ch. 9 | Radial_Wave_Functions + Spherical_Harmonics |
 | Q7 | Variational Method: H Atom → H₂ | Quantum Ch. 10, 12 | variational |
 | Q8 | MO Diagrams of Diatomics (Psi4) | Quantum Ch. 12 (15) | MO_Plots |
+| S1 | Statistical Mechanics: Boltzmann Distribution and Partition Functions | Thermo Ch. 13–15 | new (no earlier notebook) |
 
 ## Homework notebook problems
 
@@ -50,6 +51,8 @@ The checks no longer print expected values, so students can't copy an answer fro
 - **Hidden-value checks** (`check_value`, `check_hidden`): print only ✅ or ❌. The reference values are in the script, not the notebook.
 
 The scripts are readable Python, so a determined student could still find a reference value. The checks guide students rather than secure the answers; the points come from the written responses and the hand work.
+
+**S1 Statistical Mechanics** covers the Boltzmann distribution (most probable configuration, populations of real levels), the translational, rotational, vibrational and electronic partition functions, U and C_V from numerical derivatives of ln q, the Sackur–Tetrode S and A of argon, and C_V of diatomics from 1 K to 6000 K compared with NIST-JANAF data for N₂ and Cl₂. Its script is `s1_statistical_mechanics.py`.
 
 **Requirements:** numpy, scipy, matplotlib, pandas, ipywidgets. Q8 also needs psi4, which is available on ChemCompute JupyterHub. The spherical-harmonic code works with both old (`sph_harm`) and new (`sph_harm_y`) SciPy.
 
