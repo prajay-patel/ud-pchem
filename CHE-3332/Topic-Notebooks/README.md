@@ -1,6 +1,6 @@
 # CHE 3332 Topic Notebooks
 
-Two notebooks from the Engel & Reid interactive series that belong with CHE 3332 (kinetics and spectroscopy). They use the same format and self-checks as the [CHE 3331 notebooks](../../CHE-3331/).
+Two notebooks from the Engel & Reid interactive series that belong with CHE 3332 (kinetics and spectroscopy). Q5 has the same format, self-checks and graded quiz as the [CHE 3331 notebooks](../../CHE-3331/). T4 is still in the older format, and homework notebook [01](../Homework-Notebooks/01_Kinetics_Rate_Laws.ipynb) covers the same exercises.
 
 | # | Notebook | Engel & Reid 4th ed. |
 |---|---|---|
