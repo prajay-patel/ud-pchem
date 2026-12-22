@@ -9,6 +9,7 @@ Interactive Python notebooks that go with the Physical Chemistry II homework set
 | 02b | [Rate laws and temperature](02b_Rate_Laws_and_Temperature.ipynb) | HW 3, Problems 3, 4 | initial rates, Arrhenius plot, optional Eyring plot, graded quiz |
 | 03 | [Reaction mechanisms](03_Kinetics_Mechanisms.ipynb) | HW 4, Problems 6, 9 | mechanism simulator, steady state vs. pre-equilibrium, designing a mechanism, graded quiz |
 | 03b | [Chain reactions and enzymes](03b_Chain_Reactions_and_Enzymes.ipynb) | HW 4, Problems 7, 8 | order from log-log plots, radical chain reaction, Michaelis–Menten fitting, graded quiz |
+| 03c | [Reactions one molecule at a time](03c_Molecule_by_Molecule.ipynb) | HW 4, Problem 7 (optional: Problem 9) | kinetic Monte Carlo (Gillespie algorithm), radical chain step by step, chain length, comparison with rate equations, graded quiz |
 | 04 | [Chemical potential and phase diagrams](04_Phase_Equilibria.ipynb) | HW 4 (phase diagrams), Problems 1–4, 7 | μ vs. T, finding the stable phase, Δμ from T and P, building a phase diagram, graded quiz |
 | 04b | [Vapor pressure](04b_Vapor_Pressure.ipynb) | HW 4 (phase diagrams), Problems 5, 6, 8 | boiling points and pressure, Clausius–Clapeyron fit with 95% confidence interval, graded quiz |
 | 05 | [Ideal solutions and azeotropes](05_Solutions.ipynb) | HW 5, Problems 2, 3, 5, 6 | Raoult's law, pressure-composition diagram, lever rule, distillation and azeotropes, graded quiz |
@@ -23,7 +24,7 @@ Exercises use practice molecules and data sets that parallel the homework, so st
 
 ## Model notebooks: 01 to 06b
 
-These eleven notebooks use the format planned for the rest of the series. Each one takes 30–60 minutes and has a working plot cell to read, a function, a pandas step, a plot that students write and label, and a short [JupyterQuiz](https://github.com/jmshea/jupyterquiz) section that is graded. Their sliders and self-checks are in [`scripts/`](scripts/), and a loader cell downloads them. The quiz records answers without saying whether they are right; students copy the answer string into the "Replace Me" cell, save, and submit the notebook.
+These twelve notebooks use the format planned for the rest of the series. Each one takes 30–60 minutes and has a working plot cell to read, a function, a pandas step, a plot that students write and label, and a short [JupyterQuiz](https://github.com/jmshea/jupyterquiz) section that is graded. Their sliders and self-checks are in [`scripts/`](scripts/), and a loader cell downloads them. The quiz records answers without saying whether they are right; students copy the answer string into the "Replace Me" cell, save, and submit the notebook.
 
 ## Running the notebooks
 

@@ -1,5 +1,5 @@
 """
-mechanism_simulator.py: write a reaction mechanism as text and integrate it (used by Notebooks 03 and 03b).
+mechanism_simulator.py: write a reaction mechanism as text and integrate it (used by Notebooks 03, 03b and 03c).
 Students do not need to read or edit this file.
 """
 import re
@@ -103,6 +103,38 @@ class Mechanism:
                         rtol=1e-8, atol=1e-14 * max(1.0, c0.max()))
         df = pd.DataFrame(sol.y.T, index=pd.Index(sol.t, name="t (s)"), columns=self.species)
         return df
+
+    def kmc(self, n0, k, t_end=np.inf, rng=None, max_events=200_000):
+        """Kinetic Monte Carlo (Gillespie) with whole numbers of molecules n0 and rate constants k per molecule or per pair.
+        A step that uses 2 X has the rate k n(n - 1), the number version of k[X]^2.
+        Returns a DataFrame with one row per event: the time, the step that happened (1, 2, ...) and every count."""
+        rng = rng or np.random.default_rng()
+        n = [int(n0.get(sp, 0)) for sp in self.species]
+        steps = [([(self.index[sp], m) for sp, m in L.items()],
+                  [(self.index[sp], R.get(sp, 0) - L.get(sp, 0)) for sp in {**L, **R}], k[kn]) for L, R, kn in self.steps]
+        t, rows = 0.0, [(0.0, 0, *n)]
+        while len(rows) <= max_events:
+            rates = []
+            for used, _, kv in steps:
+                a = kv
+                for i, m in used:
+                    for q in range(m):
+                        a *= n[i] - q
+                rates.append(a)
+            total = sum(rates)
+            if total <= 0:
+                break
+            t += rng.exponential(1 / total)
+            if t > t_end:
+                break
+            pick, s = rng.random() * total, 0
+            while s < len(rates) - 1 and pick >= rates[s]:
+                pick -= rates[s]
+                s += 1
+            for i, d in steps[s][1]:
+                n[i] += d
+            rows.append((t, s + 1, *n))
+        return pd.DataFrame(rows, columns=["t (s)", "step", *self.species])
 
     def rate_of(self, species, conc_row, k):
         """d[species]/dt evaluated at one row of a simulation (a pandas Series)."""
