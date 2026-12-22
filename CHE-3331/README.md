@@ -34,7 +34,7 @@ Not adapted: HW 6 #5 (term symbols) and HW 7 #5 (study sheets).
 
 ## Graded quizzes
 
-Q2 and Q2b (and CHE 3332 notebooks 01 to 06b) end with a **Graded Quiz** made with [JupyterQuiz](https://github.com/jmshea/jupyterquiz): multiple-choice and numerical questions, 2 points in total. The Import Packages cell installs JupyterQuiz. The quiz records answers without saying whether they are right, and the public files don't contain the answers. Students copy the answer string into the "Replace Me" cell below the quiz, save, and submit the notebook. Numbers are accepted within 2%.
+Q2 and Q2b (and CHE 3332 notebooks 01 to 09b) end with a **Graded Quiz** made with [JupyterQuiz](https://github.com/jmshea/jupyterquiz): multiple-choice and numerical questions, 2 points in total. The Import Packages cell installs JupyterQuiz. The quiz records answers without saying whether they are right, and the public files don't contain the answers. Students copy the answer string into the "Replace Me" cell below the quiz, save, and submit the notebook. Numbers are accepted within 2%.
 
 ## Course scripts (`scripts/`) and the GitHub repository
 

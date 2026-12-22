@@ -16,15 +16,16 @@ Interactive Python notebooks that go with the Physical Chemistry II homework set
 | 05b | [Real solutions: activities](05b_Activities.ipynb) | HW 5, Problems 1, 4, 7 | deviations from Raoult's law, activity coefficients on two bases, colligative properties, optional partial molar volumes, graded quiz |
 | 06 | [Mixing and miscibility gaps](06_Solutions_to_Materials.ipynb) | HW 5 extension | regular-solution model, miscibility gap, simulation of a solid un-mixing, graded quiz |
 | 06b | [Eutectics](06b_Eutectics.ipynb) | HW 5 extension | Bi–Cd phase diagram, eutectic point, cooling curves, graded quiz |
-| 07 | [Molecular symmetry in 3D](07_Molecular_Symmetry.ipynb) | HW 6, Problems 1–3 | ASE molecules and 3D viewer, symmetry operations as matrices, automatic point-group assignment, symmetry and polarity |
-| 08 | [Group theory for vibrations](08_Group_Theory_Vibrations.ipynb) | HW 7, Problem 7 | character tables, Γ₃N from unmoved atoms, reduction formula, IR/Raman activity, projected displacement patterns |
-| 09 | [Spectroscopy](09_Spectroscopy.ipynb) | HW 6, Problems 4–6; HW 7 | rotational constants and spectra, fitting B and D, isotopologue bond lengths, force constants, Morse oscillator, P/R branches, rotational Raman and nuclear spin statistics, line shapes, perturbation theory check |
+| 07 | [Molecular symmetry](07_Molecular_Symmetry.ipynb) | HW 6, Problems 1–3 | operations as matrices, finding a rotation axis with a plot, point groups, polarity, graded quiz |
+| 08 | [Group theory for vibrations](08_Group_Theory_Vibrations.ipynb) | HW 7, Problem 7 | character tables, Γ₃N, reduction formula, IR and Raman activity, graded quiz |
+| 09 | [Vibrational spectroscopy](09_Spectroscopy.ipynb) | HW 7, Problems 3–5 | force constants and bond order, isotopes, Morse oscillator, HCl band, graded quiz |
+| 09b | [Line shapes and perturbation theory](09b_Line_Shapes.ipynb) | HW 6, Problems 4, 5 | Gaussian and Lorentzian lines, Doppler and lifetime widths, testing first-order perturbation theory, graded quiz |
 
 Exercises use practice molecules and data sets that parallel the homework, so students can check their method here and then apply it to the assigned problems.
 
-## Model notebooks: 01 to 06b
+## Model notebooks: 01 to 09b
 
-These twelve notebooks use the format planned for the rest of the series. Each one takes 30–60 minutes and has a working plot cell to read, a function, a pandas step, a plot that students write and label, and a short [JupyterQuiz](https://github.com/jmshea/jupyterquiz) section that is graded. Their sliders and self-checks are in [`scripts/`](scripts/), and a loader cell downloads them. The quiz records answers without saying whether they are right; students copy the answer string into the "Replace Me" cell, save, and submit the notebook.
+All of these notebooks use the same format. Each one takes 30–60 minutes and has a working plot cell to read, a function, a pandas step, a plot that students write and label, and a short [JupyterQuiz](https://github.com/jmshea/jupyterquiz) section that is graded. Their sliders and self-checks are in [`scripts/`](scripts/), and a loader cell downloads them. The quiz records answers without saying whether they are right; students copy the answer string into the "Replace Me" cell, save, and submit the notebook.
 
 ## Running the notebooks
 
