@@ -1,11 +1,10 @@
 """
-s1_statistical_mechanics.py: course script for the notebook
-"Statistical Mechanics: The Boltzmann Distribution and Partition Functions".
+s1_statistical_mechanics.py: course script for Notebook S1, "The Boltzmann Distribution and Partition Functions".
 Loaded in the notebook with:  %run s1_statistical_mechanics.py
 Students do not need to read or edit this file.
 """
 from pchem_common import *
-from pchem_common import _todo, _encode
+from pchem_common import _run_in_notebook
 
 from math import factorial as _factorial
 import pandas as pd
@@ -33,6 +32,8 @@ MOLECULES = {
     "I2":  dict(m=253.81, B=0.0374, nu=214.5,  sigma=2, elec=[(0.0, 1)]),
 }
 MOL_TEX = {k: chem(k) for k in MOLECULES}
+DIATOMICS = pd.DataFrame({"molecule": list(MOLECULES), "B (cm⁻¹)": [m["B"] for m in MOLECULES.values()],
+                          "wavenumber (cm⁻¹)": [m["nu"] for m in MOLECULES.values()], "sigma": [m["sigma"] for m in MOLECULES.values()]})
 
 # Approximate constant-pressure heat capacities from the NIST-JANAF tables, J/(mol K)
 CP_DATA = pd.DataFrame({
@@ -103,40 +104,7 @@ def _S_from_lnq(lnq, T, dT=1e-3):
 def _S_trans_molar(m_amu, T, P=1e5):
     return R * (np.log(_q_trans(m_amu, T, kB * T / P)) + 2.5)
 
-# hidden keys
-_KEY_p_I2 = _encode(_boltzmann(214.5 * np.arange(60), np.ones(60), 298.15)[1])
-_KEY_S_Ar = _encode(_S_trans_molar(39.948, 298.15))
-_KEY_A_Ar = _encode(-R * 298.15 * (np.log(_q_trans(39.948, 298.15, kB * 298.15 / 1e5)) + 1))
-_KEY_q_NO = _encode(_q_elec(MOLECULES["NO"]["elec"], 298.15))
 
-
-# ------------------------------------------------------------------ helpers
-def _ns():
-    """The notebook's variables, so the checks can see what you computed."""
-    from IPython import get_ipython
-    ip = get_ipython()
-    return ip.user_ns if ip is not None else globals()
-
-def _get(name):
-    return _ns().get(name, ...)
-
-def _works(func, *args):
-    """True if a student's function runs and returns numbers."""
-    if not callable(func):
-        return False
-    try:
-        r = func(*args)
-        if _todo(r):
-            return False
-        np.asarray(r, dtype=float)
-        return True
-    except Exception:
-        return False
-
-_WAIT = "⏳ The plot appears once your functions above work."
-
-
-# ================================================================== Part 1
 def _configurations(N, E):
     """All ways to put E quanta on N oscillators (equally spaced levels): occupation numbers n_0, n_1, ..."""
     out = []
@@ -182,7 +150,7 @@ def _explore_configurations_plot(N=20, E=10):
 
 
 def explore_configurations():
-    interact(_explore_configurations_plot, N=IntSlider(value=20, min=3, max=60, step=1),
+    interact(_explore_configurations_plot, N=IntSlider(value=5, min=3, max=60, step=1),
              E=IntSlider(value=10, min=1, max=20, step=1))
 
 
@@ -218,78 +186,20 @@ def explore_boltzmann():
              T=IntSlider(value=300, min=10, max=3000, step=10))
 
 
+# ---- check_1_1() ----
+_CODE_check_1_1 = r'''
+check_function("boltzmann", boltzmann, _boltzmann, [(np.array([0.0, 100.0, 200.0]), np.array([1, 1, 1]), 298.15), (np.array([0.0, 21.2, 63.6]), np.array([1, 3, 5]), 50.0)],
+               hint="Divide the Boltzmann factors by their sum.")
+_J = levels["J"]
+check_column(levels, "energy", 10.593 * _J * (_J + 1), atol=1e-9)
+check_column(levels, "g", 2 * _J + 1)
+for _T in (100, 300):
+    check_column(levels, f"{_T} K", _boltzmann(10.593 * _J * (_J + 1), 2 * _J + 1, _T), atol=1e-12)
+check_plot(ax, lines=2)
+'''
+
 def check_1_1():
-    f = _get("boltzmann")
-    tests = [([0, 100, 200], [1, 1, 1], 298.15), ([0, 121.1], [2, 2], 150.0),
-             ([0, 21.2, 63.6, 127.1], [1, 3, 5, 7], 50.0), ([500, 1500], [1, 3], 1000.0)]
-    ok = check_function("boltzmann", f, _boltzmann, tests, rtol=1e-6,
-                        hint="divide g·exp(−ε/kT) by the sum over all levels (the partition function)")
-    check_hidden("fraction of I₂ in v = 1 at 298 K", _get("p_I2_v1"), _KEY_p_I2, rtol=0.005,
-                 hint="use about 50 levels with energies 214.5·v cm⁻¹ and g = 1, then take element [1]")
-    if ok and _works(f, [0, 1], [1, 1], 300):
-        Ts = np.linspace(20, 1500, 200)
-        P = np.array([f(214.5 * np.arange(60), np.ones(60), T)[:4] for T in Ts])
-        fig, ax = plt.subplots(figsize=(8, 5))
-        for v in range(4):
-            ax.plot(Ts, P[:, v], lw=2, label=f"$v$ = {v}")
-        ax.set_xlabel(r"$T$ (K)"); ax.set_ylabel(r"fraction of molecules, $p_v$")
-        plot_note(ax, r"I$_2$ vibration (your function)", loc="center right"); ax.legend(loc="upper right")
-        plt.show()
-
-
-# ================================================================== Part 2
-def check_2_1():
-    f = _get("q_trans")
-    check_function("q_trans", f, _q_trans, [(39.948, 298.15, 1e-3), (4.0026, 10.0, 1e-6), (2.016, 1000.0, 2.5e-2)],
-                   rtol=1e-4, hint="m must be converted from amu to kg (multiply by amu); V is in m³")
-    q, N = _get("q_Ar"), _get("N_Ar")
-    if _todo(q) or _todo(N):
-        print("⏳ q_Ar and N_Ar: not done yet.")
-        return
-    check_property("q_Ar", np.isclose(float(q), _q_trans(39.948, 298.15, 1e-3), rtol=1e-3),
-                   "q_Ar is the translational partition function of Ar in 1.00 L at 298.15 K.",
-                   "q_Ar should come from your q_trans() for Ar (39.948 amu) at 298.15 K in 1.00 L = 1.00e-3 m³.")
-    check_property("N_Ar", np.isclose(float(N), 1e5 * 1e-3 / (kB * 298.15), rtol=1e-3),
-                   "N_Ar is the number of atoms in 1.00 L at 1 bar and 298.15 K.",
-                   "N_Ar comes from the ideal gas law, N = PV/(k_B T), with P = 1e5 Pa and V = 1e-3 m³.")
-
-
-def check_2_2():
-    fs, fh = _get("q_rot_sum"), _get("q_rot_highT")
-    a = check_function("q_rot_sum", fs, _q_rot_sum, [(10.593, 298.15, 1), (60.853, 50.0, 1), (1.998, 300.0, 2), (60.853, 2000.0, 2)],
-                       rtol=1e-4, hint="sum (2J+1)·exp(−hcBJ(J+1)/kT) over enough J (a few hundred is plenty), then divide by σ")
-    b = check_function("q_rot_highT", fh, _q_rot_highT, [(10.593, 298.15, 1), (1.998, 300.0, 2)], rtol=1e-6,
-                       hint="q_rot ≈ kT / (σ hc B) = T / (σ Θ_rot) with Θ_rot = hc_k·B")
-    if a and b:
-        Ts = np.geomspace(5, 3000, 150)
-        fig, ax = plt.subplots(figsize=(8, 5.5))
-        for i, name in enumerate(["H2", "HCl", "N2"]):
-            B = MOLECULES[name]["B"]
-            ratio = [fs(B, T, 1) / fh(B, T, 1) for T in Ts]
-            ax.semilogx(Ts, ratio, lw=2, color=f"C{i}", label=f"{MOL_TEX[name]} ($\\Theta_{{rot}}$ = {hc_k * B:.1f} K)")
-        ax.axhline(1, color="k", lw=0.8)
-        ax.set_xlabel(r"$T$ (K)"); ax.set_ylabel(r"$q_{rot}$(sum) / $q_{rot}$(high $T$)"); ax.set_ylim(0.95, 2.0)
-        ax.legend(loc="upper right"); plt.show()
-
-
-def check_2_3():
-    f = _get("q_vib")
-    ok = check_function("q_vib", f, _q_vib, [(214.5, 298.15), (2358.6, 298.15), (2358.6, 3000.0), (559.7, 1000.0)],
-                        rtol=1e-6, hint="geometric series: q = 1 / (1 − exp(−hcν̃/kT)), with the zero of energy at v = 0")
-    if ok:
-        Ts = np.linspace(50, 3000, 200)
-        fig, ax = plt.subplots(figsize=(8, 5))
-        for i, name in enumerate(["I2", "Cl2", "O2", "N2", "H2"]):
-            ax.plot(Ts, [f(MOLECULES[name]["nu"], T) for T in Ts], lw=2, color=f"C{i}", label=MOL_TEX[name])
-        ax.set_xlabel(r"$T$ (K)"); ax.set_ylabel(r"$q_{vib}$"); ax.legend(loc="upper left")
-        plt.show()
-
-
-def check_2_4():
-    hand, comp = _get("hand_q_elec_NO"), _get("q_elec_NO")
-    check_consistency("q_elec of NO at 298 K", hand, comp, rtol=0.005)
-    check_hidden("q_elec of NO at 298 K", comp, _KEY_q_NO, rtol=0.002,
-                 hint="both levels have g = 2; the upper one is 121.1 cm⁻¹ above the ground state")
+    _run_in_notebook(_CODE_check_1_1)
 
 
 def _explore_q_plot(molecule="N2", T=298):
@@ -322,100 +232,24 @@ def explore_partition_functions():
              T=IntSlider(value=298, min=10, max=3000, step=10))
 
 
-# ================================================================== Part 3
-def check_3_1():
-    fU, fC = _get("U_vib_molar"), _get("Cv_vib_molar")
-    tests = [(2358.6, 298.15), (2358.6, 2000.0), (214.5, 298.15), (559.7, 600.0)]
-    a = check_function("U_vib_molar (your finite difference vs. the exact derivative)", fU, _U_vib_molar, tests, rtol=1e-4,
-                       hint="U = R T² d(ln q)/dT; take ln of your q_vib at T + dT and T − dT")
-    b = check_function("Cv_vib_molar (your finite difference vs. the exact derivative)", fC, _Cv_vib_molar, tests, rtol=1e-3,
-                       hint="Cv = dU/dT; use a central difference on your U_vib_molar")
-    if a and b:
-        check_property("high-T limit", np.isclose(fC(214.5, 5000.0), R, rtol=0.01),
-                       "Cv,vib approaches R at high T (equipartition: ½R kinetic + ½R potential).",
-                       "At high T, Cv,vib should approach R. Check your derivative.")
-        check_property("low-T limit", fC(2358.6, 100.0) < 1e-6 * R,
-                       "Cv,vib goes to 0 at low T: the vibration is 'frozen out'.",
-                       "At low T, Cv,vib should go to 0.")
-        Ts = np.linspace(20, 3000, 200)
-        fig, ax = plt.subplots(figsize=(8, 5))
-        for i, name in enumerate(["I2", "Cl2", "N2", "H2"]):
-            ax.plot(Ts, [fC(MOLECULES[name]["nu"], T) / R for T in Ts], lw=2, color=f"C{i}", label=MOL_TEX[name])
-        ax.axhline(1, color="k", ls="--", lw=1)
-        ax.set_xlabel(r"$T$ (K)"); ax.set_ylabel(r"$C_{V,vib}/R$"); ax.legend(loc="lower right")
-        plt.show()
+# ---- check_2_1() ----
+_CODE_check_2_1 = r'''
+check_function("q_rot", q_rot, _q_rot_sum, [(10.593, 298.15, 1), (1.998, 300.0, 2)], hint="Sum the array of terms, then divide by sigma.")
+check_function("q_vib", q_vib, _q_vib, [(214.5, 298.15), (2358.6, 3000.0)])
+check_column(DIATOMICS, "q rot", [_q_rot_sum(m["B"], 298.15, m["sigma"]) for m in MOLECULES.values()])
+check_column(DIATOMICS, "q vib", [_q_vib(m["nu"], 298.15) for m in MOLECULES.values()])
+'''
+
+def check_2_1():
+    _run_in_notebook(_CODE_check_2_1)
 
 
-def check_3_2():
-    check_hidden("molar entropy of Ar (Sackur–Tetrode)", _get("S_Ar"), _KEY_S_Ar, rtol=0.002,
-                 hint="S_m = R[ln(q/N) + 5/2] with V/N = k_B T / P, so q/N = q_trans(m, T, k_B*T/P)")
-    check_hidden("molar Helmholtz energy of Ar", _get("A_Ar"), _KEY_A_Ar, rtol=0.002,
-                 hint="A − U₀ = −k_B T ln Q with Q = qᴺ/N!; Stirling gives A_m = −RT[ln(q/N) + 1] (in J/mol)")
-
-
-def _explore_entropy_plot(molecule="N2", T=298):
-    d = MOLECULES[molecule]
-    S = {"translational": _S_trans_molar(d["m"], T),
-         "rotational": _S_from_lnq(lambda t: np.log(_q_rot_sum(d["B"], t, d["sigma"])), T),
-         "vibrational": _S_from_lnq(lambda t: np.log(_q_vib(d["nu"], t)), T),
-         "electronic": _S_from_lnq(lambda t: np.log(_q_elec(d["elec"], t)), T)}
-    fig, ax = plt.subplots(figsize=(9, 3.8))
-    left = 0
-    for i, (k, s) in enumerate(S.items()):
-        ax.barh(0, s, left=left, height=0.5, color=f"C{i}", label=f"{k}: {s:.1f}")
-        left += s
-    ax.set_xlim(0, 300); ax.set_ylim(-0.4, 1.4); ax.set_yticks([])
-    ax.set_xlabel(r"$S^\circ_m$ (J mol$^{-1}$ K$^{-1}$)")
-    ax.legend(loc="upper left", fontsize=12)
-    plot_note(ax, f"{MOL_TEX[molecule]} at {T} K, 1 bar\ntotal = {left:.1f} J mol$^{{-1}}$ K$^{{-1}}$", loc="upper right")
-    plt.tight_layout(); plt.show()
-
-
-def explore_entropy():
-    interact(_explore_entropy_plot, molecule=Dropdown(options=list(MOLECULES), value="N2"),
-             T=IntSlider(value=298, min=50, max=3000, step=10))
-
-
-# ================================================================== Part 4
-def _explore_cv_plot(molecule="N2", rotation="full sum over J"):
-    d = MOLECULES[molecule]
-    Ts = np.geomspace(1, 6000, 400)
-    tr = np.full_like(Ts, 1.5)
-    rot = _Cv_rot_sum(d["B"], Ts) / R if rotation == "full sum over J" else np.ones_like(Ts)
-    vib = _Cv_vib_molar(d["nu"], Ts) / R
-    el = _Cv_elec(d["elec"], Ts) / R
-    fig, ax = plt.subplots(figsize=(9, 6))
-    ax.fill_between(Ts, 0, tr, color="C0", alpha=0.35, label="translation")
-    ax.fill_between(Ts, tr, tr + rot, color="C1", alpha=0.35, label="rotation")
-    ax.fill_between(Ts, tr + rot, tr + rot + vib, color="C2", alpha=0.35, label="vibration")
-    if el.max() > 1e-3:
-        ax.fill_between(Ts, tr + rot + vib, tr + rot + vib + el, color="C3", alpha=0.45, label="electronic")
-    ax.plot(Ts, tr + rot + vib + el, "k", lw=2)
-    for y in (1.5, 2.5, 3.5):
-        ax.axhline(y, color="0.5", ls=":", lw=1)
-    ax.set_xscale("log"); ax.set_ylim(0, 4.6); ax.set_xlim(1, 6000)
-    ax.set_xlabel(r"$T$ (K)"); ax.set_ylabel(r"$C_{V,m}/R$")
-    ax.legend(loc="upper left", fontsize=12)
-    plot_note(ax, f"{MOL_TEX[molecule]}\n$\\Theta_{{rot}}$ = {hc_k * d['B']:.3g} K\n$\\Theta_{{vib}}$ = {hc_k * d['nu']:.0f} K",
-              loc="lower right")
-    plt.tight_layout(); plt.show()
-
-
-def explore_heat_capacity():
-    interact(_explore_cv_plot, molecule=Dropdown(options=list(MOLECULES), value="N2"),
-             rotation=Dropdown(options=["full sum over J", "high-T limit (R)"], value="full sum over J"))
-
-
-def check_4_1():
-    f = _get("Cv_diatomic")
-    ok = check_function("Cv_diatomic", f, _Cv_diatomic, [(1.998, 2358.6, 298.15), (0.244, 559.7, 298.15), (1.998, 2358.6, 1500.0)],
-                        rtol=1e-4, hint="add (3/2)R for translation, R for rotation (high-T limit) and your Einstein Cv,vib")
-    if ok:
-        Ts = np.linspace(250, 2100, 200)
-        fig, ax = plt.subplots(figsize=(8, 5.5))
-        for i, name in enumerate(["N2", "Cl2"]):
-            d = MOLECULES[name]
-            ax.plot(Ts, [f(d["B"], d["nu"], T) + R for T in Ts], lw=2, color=f"C{i}", label=f"{MOL_TEX[name]} model")
-            ax.plot(CP_DATA["T (K)"], CP_DATA[f"{name} Cp (J/mol K)"], "o", color=f"C{i}", ms=8, label=f"{MOL_TEX[name]} NIST-JANAF")
-        ax.set_xlabel(r"$T$ (K)"); ax.set_ylabel(r"$C_{P,m}$ (J mol$^{-1}$ K$^{-1}$)")
-        ax.legend(loc="lower right", fontsize=11); plt.show()
+# ---- graded quiz (questions only; the instructor holds the answers) ----
+QUIZZES["S1"] = [
+    quiz_number("Two levels have the same degeneracy and are 500 cm⁻¹ apart. What fraction of the molecules is in the upper level at 600 K?"),
+    quiz_number("What is the vibrational partition function of F2 (917 cm⁻¹) at 1000 K?"),
+    quiz_choice("The vibrational partition function of a molecule is 1.0001. What does this mean?", "Almost all molecules are in the lowest vibrational level",
+                "All vibrational levels are equally populated", "The molecule has one vibration", "The molecule can't vibrate"),
+    quiz_choice("Why is J = 0 not the most populated rotational level of HCl at 300 K?", "J = 0 has the highest energy", "J = 0 is forbidden",
+                "Levels with higher J contain more states", "Molecules can't stop rotating"),
+]
