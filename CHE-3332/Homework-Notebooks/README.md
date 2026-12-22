@@ -20,12 +20,8 @@ Interactive Python notebooks that go with the Physical Chemistry II homework set
 | 08 | [Group theory for vibrations](08_Group_Theory_Vibrations.ipynb) | HW 7, Problem 7 | character tables, Γ₃N, reduction formula, IR and Raman activity, graded quiz |
 | 09 | [Vibrational spectroscopy](09_Spectroscopy.ipynb) | HW 7, Problems 3–5 | force constants and bond order, isotopes, Morse oscillator, HCl band, graded quiz |
 | 09b | [Line shapes and perturbation theory](09b_Line_Shapes.ipynb) | HW 6, Problems 4, 5 | Gaussian and Lorentzian lines, Doppler and lifetime widths, testing first-order perturbation theory, graded quiz |
-| 11 | [Perturbation theory and MP2](11_Perturbation_Theory_and_MP2.ipynb) | HW 6, Problem 5 | modified harmonic oscillators, first- and second-order corrections against exact energies, MP2 for H₂ with Psi4, graded quiz |
-
-Exercises use practice molecules and data sets that parallel the homework, so students can check their method here and then apply it to the assigned problems.
-
-## Notebook format
 | 10 | [Rotational spectra from structures](10_Rotational_Spectra_from_Structures.ipynb) | HW 6, Problem 6; HW 7, Problems 1, 2, 6, 8 | ASE structures, moments of inertia, unit conversion, absorption and Raman line spectra, bond lengths from isotopologues, graded quiz |
+| 11 | [Perturbation theory and MP2](11_Perturbation_Theory_and_MP2.ipynb) | HW 6, Problem 5 | modified harmonic oscillators, first- and second-order corrections against exact energies, MP2 for H₂ with Psi4, graded quiz |
 
 Exercises use practice molecules and data sets that parallel the homework, so students can check their method here and then apply it to the assigned problems.
 
