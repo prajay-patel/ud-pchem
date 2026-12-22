@@ -16,7 +16,7 @@ jobs:
           python-version: "3.12"
       - name: Install packages
         run: pip install numpy scipy pandas matplotlib ipywidgets nbformat nbconvert ipykernel ase
-      - name: Run the CHE 3331 notebooks, CHE 3332 notebooks 01 to 09b and the topic notebooks top to bottom
+      - name: Run the CHE 3331 notebooks, CHE 3332 notebooks 01 to 10 and the topic notebooks top to bottom
         # Q8 needs Psi4, so it is skipped here. Each notebook runs in a scratch folder with the
         # course scripts copied next to it, so the loader cell uses this branch's scripts.
         env:
@@ -45,7 +45,7 @@ jobs:
               echo "❌ $name"; tail -40 "$work/log.txt"; status=1
             fi
           done
-          for nb in CHE-3332/Homework-Notebooks/0[1-9]*.ipynb; do
+          for nb in CHE-3332/Homework-Notebooks/{0[1-9],10}*.ipynb; do
             name=$(basename "$nb" .ipynb)
             work="$RUNNER_TEMP/$name"; mkdir -p "$work"
             cp "$nb" "$work/Student.ipynb"; cp CHE-3332/Homework-Notebooks/scripts/*.py "$work/"
