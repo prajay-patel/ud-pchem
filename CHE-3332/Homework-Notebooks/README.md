@@ -9,18 +9,21 @@ Interactive Python notebooks that go with the Physical Chemistry II homework set
 | 02b | [Rate laws and temperature](02b_Rate_Laws_and_Temperature.ipynb) | HW 3, Problems 3, 4 | initial rates, Arrhenius plot, optional Eyring plot, graded quiz |
 | 03 | [Reaction mechanisms](03_Kinetics_Mechanisms.ipynb) | HW 4, Problems 6, 9 | mechanism simulator, steady state vs. pre-equilibrium, designing a mechanism, graded quiz |
 | 03b | [Chain reactions and enzymes](03b_Chain_Reactions_and_Enzymes.ipynb) | HW 4, Problems 7, 8 | order from log-log plots, radical chain reaction, Michaelis–Menten fitting, graded quiz |
-| 04 | [Phase equilibria](04_Phase_Equilibria.ipynb) | HW 4 (phase diagrams) | μ vs. T, Δμ from T and P, Clapeyron phase diagram builder, Clausius–Clapeyron fit with 95% CI |
-| 05 | [Solutions](05_Solutions.ipynb) | HW 5 | Raoult's law and lever rule, T–x diagrams and azeotropes (Margules model, distillation plates), activities on Raoult and Henry bases, partial molar volumes, colligative properties |
-| 06 | [From solutions to materials](06_Solutions_to_Materials.ipynb) | HW 5 extension | regular-solution model, miscibility gap (binodal/spinodal), Cahn–Hilliard spinodal decomposition, eutectic phase diagram and cooling curves |
+| 04 | [Chemical potential and phase diagrams](04_Phase_Equilibria.ipynb) | HW 4 (phase diagrams), Problems 1–4, 7 | μ vs. T, finding the stable phase, Δμ from T and P, building a phase diagram, graded quiz |
+| 04b | [Vapor pressure](04b_Vapor_Pressure.ipynb) | HW 4 (phase diagrams), Problems 5, 6, 8 | boiling points and pressure, Clausius–Clapeyron fit with 95% confidence interval, graded quiz |
+| 05 | [Ideal solutions and azeotropes](05_Solutions.ipynb) | HW 5, Problems 2, 3, 5, 6 | Raoult's law, pressure-composition diagram, lever rule, distillation and azeotropes, graded quiz |
+| 05b | [Real solutions: activities](05b_Activities.ipynb) | HW 5, Problems 1, 4, 7 | deviations from Raoult's law, activity coefficients on two bases, colligative properties, optional partial molar volumes, graded quiz |
+| 06 | [Mixing and miscibility gaps](06_Solutions_to_Materials.ipynb) | HW 5 extension | regular-solution model, miscibility gap, simulation of a solid un-mixing, graded quiz |
+| 06b | [Eutectics](06b_Eutectics.ipynb) | HW 5 extension | Bi–Cd phase diagram, eutectic point, cooling curves, graded quiz |
 | 07 | [Molecular symmetry in 3D](07_Molecular_Symmetry.ipynb) | HW 6, Problems 1–3 | ASE molecules and 3D viewer, symmetry operations as matrices, automatic point-group assignment, symmetry and polarity |
 | 08 | [Group theory for vibrations](08_Group_Theory_Vibrations.ipynb) | HW 7, Problem 7 | character tables, Γ₃N from unmoved atoms, reduction formula, IR/Raman activity, projected displacement patterns |
 | 09 | [Spectroscopy](09_Spectroscopy.ipynb) | HW 6, Problems 4–6; HW 7 | rotational constants and spectra, fitting B and D, isotopologue bond lengths, force constants, Morse oscillator, P/R branches, rotational Raman and nuclear spin statistics, line shapes, perturbation theory check |
 
 Exercises use practice molecules and data sets that parallel the homework, so students can check their method here and then apply it to the assigned problems.
 
-## Model notebooks: 01 to 03b
+## Model notebooks: 01 to 06b
 
-The five kinetics notebooks use the format planned for the rest of the series. Each one takes 30–60 minutes and has a working plot cell to read, a function, a pandas step, a plot that students write and label, and a short [JupyterQuiz](https://github.com/jmshea/jupyterquiz) section that is graded. Their sliders and self-checks are in [`scripts/`](scripts/), and a loader cell downloads them. The quiz records answers without saying whether they are right; students copy the answer string into the "Replace Me" cell, save, and submit the notebook.
+These eleven notebooks use the format planned for the rest of the series. Each one takes 30–60 minutes and has a working plot cell to read, a function, a pandas step, a plot that students write and label, and a short [JupyterQuiz](https://github.com/jmshea/jupyterquiz) section that is graded. Their sliders and self-checks are in [`scripts/`](scripts/), and a loader cell downloads them. The quiz records answers without saying whether they are right; students copy the answer string into the "Replace Me" cell, save, and submit the notebook.
 
 ## Running the notebooks
 
