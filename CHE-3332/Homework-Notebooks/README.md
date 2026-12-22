@@ -29,7 +29,7 @@ All of these notebooks use the same format. Each one takes 30–60 minutes and h
 
 ## Running the notebooks
 
-Open a notebook in JupyterLab (or Google Colab) and run the cells from the top with **Shift + Enter**. The packages used are `numpy`, `scipy`, `pandas`, `matplotlib` and `ipywidgets`. Notebooks 07 and 08 also need the Atomic Simulation Environment:
+Open a notebook in JupyterLab (or Google Colab) and run the cells from the top with **Shift + Enter**. The packages used are `numpy`, `scipy`, `pandas`, `matplotlib` and `ipywidgets`. Notebooks 07 and 08 also use the Atomic Simulation Environment, which their Import Packages cell installs. If that fails, run:
 
 ```
 %pip install ase

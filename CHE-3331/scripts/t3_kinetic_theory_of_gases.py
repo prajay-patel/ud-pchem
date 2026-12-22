@@ -1,21 +1,21 @@
 """
-t3_kinetic_theory_of_gases.py: course script for the notebook "Kinetic Theory of Gases: The Maxwell–Boltzmann Distribution".
+t3_kinetic_theory_of_gases.py: course script for Notebook T3, "Kinetic Theory of Gases".
 Loaded in the notebook with:  %run t3_kinetic_theory_of_gases.py
 Students do not need to read or edit this file.
 """
 from pchem_common import *
-from pchem_common import _run_in_notebook, _todo
+from pchem_common import _run_in_notebook
 
+import pandas as pd
 from scipy.integrate import quad
-R = 8.314   # J/(mol·K)
+
+R = 8.314462618   # J mol^-1 K^-1
 MOLAR_MASS = {"H2": 2.016e-3, "He": 4.003e-3, "N2": 28.01e-3, "O2": 32.00e-3, "CO2": 44.01e-3, "Xe": 131.3e-3}  # kg/mol
 
-def _f_MB(v, M, T):
-    a = M / (2 * R * T)
-    return 4 * np.pi * (a / np.pi) ** 1.5 * v**2 * np.exp(-a * v**2)
 
-def _speeds(M, T):
-    return np.sqrt(2 * R * T / M), np.sqrt(8 * R * T / (np.pi * M)), np.sqrt(3 * R * T / M)
+def _f_MB(v, M, T):
+    return 4 * np.pi * (M / (2 * np.pi * R * T)) ** 1.5 * v**2 * np.exp(-M * v**2 / (2 * R * T))
+
 
 def simulate_gas(N=300, box=100.0, radius=1.5, steps=1500, dt=0.1, v0=1.0, seed=7, save_every=15):
     """2D hard-disk gas (mass = 1). Every particle starts with the SAME speed v0."""
@@ -50,91 +50,74 @@ def simulate_gas(N=300, box=100.0, radius=1.5, steps=1500, dt=0.1, v0=1.0, seed=
     return np.array(frames), np.array(speeds), box
 
 
-# ---- explore_MB() ----
-_CODE_explore_MB = r'''
-def _explore_MB_plot(gas="N2", T=298):
-    M = MOLAR_MASS[gas]
-    v = np.linspace(0, 4000, 800)
-    vmp, vavg, vrms = _speeds(M, T)
-    fig, ax = plt.subplots(figsize=(8, 5.5))
-    ax.plot(v, _f_MB(v, MOLAR_MASS["N2"], 298), "--", color="gray", label=r"N$_2$, 298 K")
-    ax.plot(v, _f_MB(v, M, T), lw=2.5, color="C0", label=f"{chem(gas)}, {T} K")
-    for val, lab, c in [(vmp, r"$v_{mp}$", "C1"), (vavg, r"$\langle v \rangle$", "C2"), (vrms, r"$v_{rms}$", "C3")]:
-        ax.axvline(val, color=c, ls=":", label=f"{lab} = {val:.0f} m s$^{{-1}}$")
-    ax.set_xlabel(r"speed, $v$ (m s$^{-1}$)"); ax.set_ylabel(r"$f(v)$ (s m$^{-1}$)")
-    ax.legend(loc="upper right", fontsize=11); plt.show()
-
-interact(_explore_MB_plot, gas=Dropdown(options=list(MOLAR_MASS), value="N2"),
-         T=IntSlider(value=298, min=50, max=2000, step=25));
-'''
-
-def explore_MB():
-    _run_in_notebook(_CODE_explore_MB)
-
-
 # ---- check_1_1() ----
 _CODE_check_1_1 = r'''
-check_function("f_MB", f_MB, _f_MB, [(500.0, 28.01e-3, 298), (1500.0, 4.003e-3, 1000), (200.0, 0.044, 200)], rtol=1e-6)
-check_value("normalization (area = 1)", area, 1.0, rtol=1e-6)
+check_function("f_MB", f_MB, _f_MB, [(500.0, 28.01e-3, 298.0), (1500.0, 4.003e-3, 1000.0)], atol=0, hint="M is in kg/mol, and the power is 1.5.")
+check_plot(ax, lines=2)
 '''
 
 def check_1_1():
     _run_in_notebook(_CODE_check_1_1)
 
 
+# ---- explore_MB() ----
+_CODE_explore_MB = r'''
+def _explore_MB_plot(gas="N2", T=300):
+    M, v = MOLAR_MASS[gas], np.linspace(0, 4000, 800)
+    fig, ax = plt.subplots(figsize=(9, 5.5))
+    ax.plot(v, 1e3 * _f_MB(v, 28.01e-3, 300), "--", color="0.5", lw=2, label="N$_2$, 300 K")
+    ax.plot(v, 1e3 * _f_MB(v, M, T), lw=2.5, label=f"{chem(gas)}, {T} K")
+    for s, name, col in ((np.sqrt(2 * R * T / M), "most probable", "C1"), (np.sqrt(8 * R * T / (np.pi * M)), "mean", "C2"), (np.sqrt(3 * R * T / M), "root mean square", "C3")):
+        ax.axvline(s, color=col, ls=":", lw=2, label=f"{name}: {s:.0f} m/s")
+    ax.set_xlabel("speed (m/s)"); ax.set_ylabel(r"$f(v)$ (10$^{-3}$ s/m)"); ax.legend(loc="upper right", fontsize=12); plt.show()
+
+interact(_explore_MB_plot, gas=Dropdown(options=list(MOLAR_MASS), value="N2"), T=IntSlider(value=300, min=50, max=2000, step=50, description="T (K)"));
+'''
+
+def explore_MB():
+    _run_in_notebook(_CODE_explore_MB)
+
+
 # ---- check_1_2() ----
 _CODE_check_1_2 = r'''
-vmp, vavg, vrms = _speeds(M, T)
-print(f"formulas: v_mp = {vmp:.1f}, <v> = {vavg:.1f}, v_rms = {vrms:.1f} m/s")
-check_value("<v>", v_avg_numeric, vavg, rtol=1e-4)
-check_value("v_rms", v_rms_numeric, vrms, rtol=1e-4)
-check_value("v_mp", v_mp_numeric, vmp, rtol=1e-3, hint="v[np.argmax(f_MB(v, M, T))]")
+_M = 28.01e-3
+_T = table["T (K)"]
+check_column(table, "mean speed", [quad(lambda v: v * _f_MB(v, _M, T), 0, 20000, limit=200)[0] for T in _T], rtol=2e-3, hint="Put v * f_MB(v, M, T) inside the integral.")
+check_column(table, "fraction above 1000", [quad(lambda v: _f_MB(v, _M, T), 1000, 20000, limit=200)[0] for T in _T], rtol=5e-3, hint="Integrate f_MB from 1000 to 20000 m/s.")
 '''
 
 def check_1_2():
     _run_in_notebook(_CODE_check_1_2)
 
 
-# ---- check_1_3() ----
-_CODE_check_1_3 = r'''
-print("fraction faster than 1000 m/s at 298 K :", frac_298)
-print("fraction faster than 1000 m/s at 1000 K:", frac_1000)
-check_value("fraction at 298 K", frac_298, quad(lambda x: _f_MB(x, MOLAR_MASS["N2"], 298), 1000, np.inf)[0], rtol=1e-4)
-check_value("fraction at 1000 K", frac_1000, quad(lambda x: _f_MB(x, MOLAR_MASS["N2"], 1000), 1000, np.inf)[0], rtol=1e-4)
-'''
+# ---- explore_simulation() ----
+_CODE_explore_simulation = r'''
+print("Simulating 300 particles. This takes up to 30 seconds.")
+_frames, _speeds, _box = simulate_gas()
 
-def check_1_3():
-    _run_in_notebook(_CODE_check_1_3)
-
-
-# ---- explore_sim() ----
-_CODE_explore_sim = r'''
-def _explore_sim_plot(snapshot=0):
+def _explore_simulation_plot(time=0):
+    kT = np.mean(_speeds[0] ** 2) / 2
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13, 5.5))
-    ax1.scatter(frames[snapshot][:, 0], frames[snapshot][:, 1], s=12, c=speeds[snapshot], cmap="coolwarm", vmin=0, vmax=3)
-    ax1.set_xlim(0, box); ax1.set_ylim(0, box); ax1.set_aspect("equal"); ax1.set_xticks([]); ax1.set_yticks([])
-    ax1.set_xlabel(f"snapshot {snapshot} (color = speed)")
-    window = speeds[max(0, snapshot - 5): snapshot + 1].ravel()   # pool a few snapshots for a smoother histogram
-    ax2.hist(window, bins=30, range=(0, 3.5), density=True, alpha=0.6, edgecolor="k", label="simulation")
+    ax1.scatter(*_frames[time].T, s=22, c=_speeds[time], cmap="coolwarm", vmin=0, vmax=2.5)
+    ax1.set_xlim(0, _box); ax1.set_ylim(0, _box); ax1.set_aspect("equal"); ax1.set_xticks([]); ax1.set_yticks([]); ax1.set_xlabel("blue: slow,  red: fast")
+    ax2.hist(_speeds[max(0, time - 5): time + 1].ravel(), bins=30, range=(0, 3.5), density=True, alpha=0.6, edgecolor="k", label="simulation")
     v = np.linspace(0, 3.5, 200)
-    ax2.plot(v, v / kT * np.exp(-v**2 / (2 * kT)), "k-", lw=2, label="2D Maxwell–Boltzmann")
-    ax2.set_xlabel(r"speed, $v$ (reduced units)"); ax2.set_ylabel(r"$f(v)$"); ax2.set_ylim(0, 2.5); ax2.legend(loc="upper right")
-    plt.tight_layout(); plt.show()
+    ax2.plot(v, v / kT * np.exp(-v**2 / (2 * kT)), "k-", lw=2.5, label="Maxwell-Boltzmann (2D)")
+    ax2.set_xlabel("speed"); ax2.set_ylabel("probability density"); ax2.set_ylim(0, 2.5); ax2.legend(loc="upper right")
+    plot_note(ax2, f"total energy = {np.sum(_speeds[time] ** 2) / 2:.1f}", loc="center right"); plt.tight_layout(); plt.show()
 
-interact(_explore_sim_plot, snapshot=IntSlider(value=0, min=0, max=len(frames) - 1, step=1));
+interact(_explore_simulation_plot, time=IntSlider(value=0, min=0, max=len(_frames) - 1, description="time"));
 '''
 
-def explore_sim():
-    _run_in_notebook(_CODE_explore_sim)
+def explore_simulation():
+    _run_in_notebook(_CODE_explore_simulation)
 
 
-# ---- check_3_0() ----
-_CODE_check_3_0 = r'''
-if lam is not ...:
-    print(f"λ = {lam*1e9:.1f} nm,  z = {z:.2e} s⁻¹")
-check_value("mean free path", lam, kB * T / (np.sqrt(2) * sigma * P), rtol=1e-3)
-check_value("collision frequency", z, _speeds(MOLAR_MASS["N2"], T)[1] / (kB * T / (np.sqrt(2) * sigma * P)), rtol=1e-2)
-'''
-
-def check_3_0():
-    _run_in_notebook(_CODE_check_3_0)
+# ---- graded quiz (questions only; the instructor holds the answers) ----
+QUIZZES["T3"] = [
+    quiz_number("What fraction of N2 molecules move faster than 800 m/s at 500 K? Integrate your function."),
+    quiz_number("What is the mean speed of helium atoms (M = 4.003e-3 kg/mol) at 300 K, in m/s?"),
+    quiz_choice("A gas is heated from 200 K to 800 K. What happens to its mean speed?", "It stays the same", "It doubles", "It is 4 times larger", "It is 16 times larger"),
+    quiz_choice("How does the Maxwell-Boltzmann curve change when a gas is heated?", "It becomes narrower and taller", "It moves to higher speed and keeps its shape",
+                "It becomes broader and lower, and the area stays 1", "It becomes broader, and the area grows"),
+]
