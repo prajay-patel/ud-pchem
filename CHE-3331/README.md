@@ -1,6 +1,6 @@
 # Physical Chemistry Interactive Notebook Series (Engel & Reid, 4th ed.)
 
-Built for ChemCompute JupyterHub (JupyterLab + jupyterlab-myst). The kinetics (T4) and rotational spectroscopy (Q5) notebooks from this series now live in [`CHE-3332/Topic-Notebooks/`](../CHE-3332/Topic-Notebooks/). Each topic has its own folder containing `Student.ipynb`. The instructor keys (completed code and model responses) are kept out of this public repository.
+Built for ChemCompute JupyterHub (JupyterLab + jupyterlab-myst). The rotational spectroscopy notebook (Q5) from this series now lives in [`CHE-3332/Topic-Notebooks/`](../CHE-3332/Topic-Notebooks/), and CHE 3332 homework notebook [01](../CHE-3332/Homework-Notebooks/01_Kinetics_Rate_Laws.ipynb) replaces the kinetics notebook (T4). Each topic has its own folder containing `Student.ipynb`. The instructor keys (completed code and model responses) are kept out of this public repository.
 
 | # | Notebook | Engel & Reid 4th ed. | Built from |
 |---|---|---|---|
