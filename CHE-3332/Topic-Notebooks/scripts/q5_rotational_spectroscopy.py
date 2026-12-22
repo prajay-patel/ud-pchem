@@ -1,13 +1,18 @@
 """
-q5_rotational_spectroscopy.py: course script for the notebook "Rotational Spectroscopy of Diatomic Molecules".
+q5_rotational_spectroscopy.py: course script for Notebook Q5, "Rotational Spectroscopy".
 Loaded in the notebook with:  %run q5_rotational_spectroscopy.py
 Students do not need to read or edit this file.
 """
 from pchem_common import *
-from pchem_common import _run_in_notebook, _todo
+from pchem_common import _run_in_notebook
 
 import pandas as pd
-h = 6.62607015e-34; c_cm = 2.99792458e10; kB = 1.380649e-23; amu = 1.66053907e-27
+
+h = 6.62607015e-34       # J s
+c_cm = 2.99792458e10     # cm/s
+kB = 1.380649e-23        # J/K
+amu = 1.66053907e-27     # kg
+hc_k = h * c_cm / kB     # cm K
 MOLS = {"H35Cl": 10.59, "CO": 1.931, "N2 (Raman only)": 1.998, "HI": 6.43, "I2 (Raman only)": 0.0374}
 MOL_TEX = {"H35Cl": r"H$^{35}$Cl", "CO": "CO", "N2 (Raman only)": r"N$_2$", "HI": "HI", "I2 (Raman only)": r"I$_2$"}
 
@@ -25,6 +30,10 @@ _B0, _D = 10.4398, 5.28e-4
 HCL_LINES = pd.DataFrame({"J (lower)": np.arange(10)})
 HCL_LINES["line (cm⁻¹)"] = np.round(2 * _B0 * (HCL_LINES["J (lower)"] + 1) - 4 * _D * (HCL_LINES["J (lower)"] + 1) ** 3, 2)
 _mu_HCl = 1.00783 * 34.96885 / (1.00783 + 34.96885) * amu
+
+
+def _bond_length(B, mu):
+    return np.sqrt(h / (8 * np.pi**2 * c_cm * mu * amu * B)) * 1e10
 
 
 # ---- plot_energy_ladder() ----
@@ -47,18 +56,6 @@ def plot_energy_ladder():
     _run_in_notebook(_CODE_plot_energy_ladder)
 
 
-# ---- check_1_1() ----
-_CODE_check_1_1 = r'''
-check_function("population", population, _pop, [(0, 10.59, 298), (3, 10.59, 298), (20, 1.931, 500)], rtol=1e-6)
-print("most populated J (numerical):", J_peak, "   formula:", J_formula)
-check_value("most populated J for HCl at 298 K", J_peak, 3)
-check_value("Jmax formula", J_formula, _Jmax(10.59, 298), rtol=1e-4)
-'''
-
-def check_1_1():
-    _run_in_notebook(_CODE_check_1_1)
-
-
 # ---- explore_spectrum() ----
 _CODE_explore_spectrum = r'''
 def _explore_spectrum_plot(molecule="H35Cl", T=298, kind="microwave"):
@@ -73,7 +70,7 @@ def _explore_spectrum_plot(molecule="H35Cl", T=298, kind="microwave"):
     plot_note(ax1, MOL_TEX[molecule] + "\n" + rf"$\tilde{{B}}$ = {B} cm$^{{-1}}$, $T$ = {T} K", loc="center right")
     if kind == "microwave":
         if "Raman only" in molecule:
-            ax2.text(0.5, 0.5, "No permanent dipole → no microwave spectrum!", ha="center", transform=ax2.transAxes, fontsize=13)
+            ax2.text(0.5, 0.5, "No permanent dipole, so no microwave spectrum", ha="center", transform=ax2.transAxes, fontsize=13)
         else:
             lines = 2 * B * (Js + 1)
             x = np.linspace(0, lines[jmax_show], 4000)
@@ -98,14 +95,38 @@ def explore_spectrum():
     _run_in_notebook(_CODE_explore_spectrum)
 
 
-# ---- check_1_2() ----
-_CODE_check_1_2 = r'''
-print("B =", B_fit, "cm⁻¹,   r =", r_fit, "Å")
-_B_lin = np.polyfit(x, y, 1)[0] / 2
-check_value("B (cm⁻¹)", B_fit, _B_lin, rtol=1e-3, hint="slope = 2B")
-check_value("bond length (Å)", r_fit, np.sqrt(h / (8 * np.pi**2 * c_cm * _mu_HCl * _B_lin)) * 1e10, rtol=1e-3,
-            hint="r = sqrt(h / (8π² c μ B)); convert m → Å with ×1e10")
+# ---- check_1_1() ----
+_CODE_check_1_1 = r'''
+check_function("population", population, _pop, [(0, 10.59, 298), (3, 10.59, 298), (20, 1.931, 500)], hint="hc_k * E / T is the exponent when E is in cm⁻¹.")
+check_column(levels, "line (cm⁻¹)", 2 * 1.931 * (levels["J"] + 1))
+check_column(levels, "100 K", _pop(levels["J"], 1.931, 100), rtol=2e-3)
+check_column(levels, "400 K", _pop(levels["J"], 1.931, 400), rtol=2e-3)
+check_plot(ax, lines=2)
 '''
 
-def check_1_2():
-    _run_in_notebook(_CODE_check_1_2)
+def check_1_1():
+    _run_in_notebook(_CODE_check_1_1)
+
+
+# ---- check_2_1() ----
+_CODE_check_2_1 = r'''
+_x = HCL_LINES["J (lower)"] + 1
+_y = HCL_LINES["line (cm⁻¹)"]
+_s, _i = np.polyfit(_x**2, _y / _x, 1)
+check_value("B (cm⁻¹)", B, _i / 2, rtol=1e-3, hint="The intercept of the line is 2B.")
+check_value("D (cm⁻¹)", D, -_s / 4, rtol=0.03, hint="The slope of the line is −4D.")
+check_value("bond_length (Å)", bond_length, _bond_length(_i / 2, 0.97959), rtol=1e-3, hint="Solve B = h / (8 pi^2 c mu r^2) for r, and convert the mass to kg and r to Å.")
+check_plot(ax, lines=2)
+'''
+
+def check_2_1():
+    _run_in_notebook(_CODE_check_2_1)
+
+
+# ---- graded quiz (questions only; the instructor holds the answers) ----
+QUIZZES["Q5"] = [
+    quiz_number("CO has B = 1.931 cm⁻¹. At what wavenumber, in cm⁻¹, does it absorb when it goes from J = 3 to J = 4? Ignore stretching."),
+    quiz_number("The microwave lines of HI are 12.86 cm⁻¹ apart. Its reduced mass is 1.000 amu. What is the bond length, in Å?"),
+    quiz_choice("Why does N₂ have no microwave spectrum?", "It has no permanent dipole moment", "It doesn't rotate", "Its lines are too weak at room temperature", "Its bond is too strong"),
+    quiz_choice("Why do rotational lines get slightly closer together at high J?", "The molecule gets colder", "The molecule loses its dipole moment", "The selection rule changes", "The bond stretches as the molecule rotates faster"),
+]

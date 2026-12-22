@@ -15,8 +15,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Install packages
-        run: pip install numpy scipy pandas matplotlib ipywidgets nbformat nbconvert ipykernel
-      - name: Run the CHE 3331 notebooks and CHE 3332 notebooks 01 to 03b top to bottom
+        run: pip install numpy scipy pandas matplotlib ipywidgets nbformat nbconvert ipykernel ase
+      - name: Run the CHE 3331 notebooks, CHE 3332 notebooks 01 to 10 and the topic notebooks top to bottom
         # Q8 needs Psi4, so it is skipped here. Each notebook runs in a scratch folder with the
         # course scripts copied next to it, so the loader cell uses this branch's scripts.
         env:
@@ -35,7 +35,17 @@ jobs:
               echo "❌ $name"; tail -40 "$work/log.txt"; status=1
             fi
           done
-          for nb in CHE-3332/Homework-Notebooks/0[1-3]*.ipynb; do
+          for nb in CHE-3332/Topic-Notebooks/*/Student.ipynb; do
+            name=$(basename "$(dirname "$nb")")
+            work="$RUNNER_TEMP/$name"; mkdir -p "$work"
+            cp "$nb" "$work/"; cp CHE-3332/Topic-Notebooks/scripts/*.py "$work/"
+            if (cd "$work" && jupyter nbconvert --to notebook --execute Student.ipynb --output run.ipynb --ExecutePreprocessor.timeout=600 > log.txt 2>&1); then
+              echo "✅ $name"
+            else
+              echo "❌ $name"; tail -40 "$work/log.txt"; status=1
+            fi
+          done
+          for nb in CHE-3332/Homework-Notebooks/{0[1-9],10}*.ipynb; do
             name=$(basename "$nb" .ipynb)
             work="$RUNNER_TEMP/$name"; mkdir -p "$work"
             cp "$nb" "$work/Student.ipynb"; cp CHE-3332/Homework-Notebooks/scripts/*.py "$work/"
@@ -46,11 +56,3 @@ jobs:
             fi
           done
           exit $status
-      - name: Run CHE 3332 notebook 10 top to bottom
-        env:
-          PCHEM_TEST: "1"
-          MPLBACKEND: module://matplotlib_inline.backend_inline
-        run: |
-          work="$RUNNER_TEMP/notebook-10"; mkdir -p "$work"
-          cp CHE-3332/Homework-Notebooks/10_*.ipynb "$work/Student.ipynb"; cp CHE-3332/Homework-Notebooks/scripts/*.py "$work/"
-          cd "$work" && jupyter nbconvert --to notebook --execute Student.ipynb --output run.ipynb --ExecutePreprocessor.timeout=600
