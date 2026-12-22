@@ -9,6 +9,7 @@ Built for ChemCompute JupyterHub (JupyterLab + jupyterlab-myst). The kinetics (T
 | T3 | Kinetic Theory of Gases: Maxwell–Boltzmann | Thermo Ch. 16 (13) | Kinetic_Theory_Gases |
 | Q1 | Waves, Standing Waves, and Matter Waves | Quantum Ch. 1–2 | Wavefunctions |
 | Q2 | Particle in a Box (1D, 2D, 3D) | Quantum Ch. 4–5 | Particle_In_a_Box_Interactive + PIB_3D_HW |
+| Q2b | Particle in a Box: Probabilities and Expectation Values | Quantum Ch. 4–6 | former Part 4 of Q2 |
 | Q3 | Quantum Harmonic Oscillator | Quantum Ch. 7 | Quantum_Harmonic_Oscillator |
 | Q4 | Rigid Rotor and Spherical Harmonics | Quantum Ch. 7 | Spherical_Harmonics |
 | Q6 | Hydrogen Atom: Radial Functions and Orbitals | Quantum Ch. 9 | Radial_Wave_Functions + Spherical_Harmonics |
@@ -24,12 +25,16 @@ Six notebooks now end with a **Homework notebook problem** part. These are large
 |---|---|---|---|
 | T1 Gas Laws | Part 5: state functions | HW 1 #5 (partial derivatives of f(x,y), checked numerically), #6 (vdW mixed partials), #7 (critical constants: students write Vc, Tc, Pc as functions, and the notebook tests their properties) | 3 |
 | T2 Isothermal vs. Adiabatic | Part 4: what does work look like? | HW 1 #3, #4: staged irreversible vs. reversible expansion explorer; hand answers checked against students' own numerical integration | 3 |
-| Q2 Particle in a Box | Part 4: probabilities and expectation values | HW 5 #8 (shaded-probability explorer, then students write the fill_between plot), #6 (⟨x²⟩, ⟨p²⟩ for Ax(L−x) with a visual expectation-value explorer), #4 (superposition: measurement-statistics explorer) | 6 |
+| Q2b Probabilities and Expectation Values | The whole notebook (split from Q2 so that each one fits in 30–60 minutes) | Parallel practice for HW 5 #8 (shaded probability), #6 (⟨x²⟩, ⟨p²⟩) and #4 (superposition). Students can check their own homework answers with the functions they write. | 6 (4 written, 2 graded quiz) |
 | Q4 Rigid Rotor | Part 3: homework notebook problems | HW 5 #7 (benzene as a particle on a ring: term diagram and λ), HW 6 #3 (real d orbitals from Y₂^±2) | 4 |
 | Q6 Hydrogen Atom | Part 4: radial functions, penetration and spectra | HW 6 #6 (4s–4f R and r²R² plots; penetration measured as cumulative probability), #2 (node table in pandas), #1 (2pₓ r_mp, ⟨r⟩, ⟨r²⟩), #4 (series explorer and a linear fit to find the series limit and IE) | 7 |
 | Q8 MO Diagrams | Part 4: secular determinants, Walsh diagrams and symmetry | HW 7 #3 (HF secular equations with `scipy.linalg.eigh(H, S)`, plus an explorer for H_HF, S and ΔE), #2 (H₃⁺ vs. H₃⁻ Walsh diagram from a Hückel model), #1 (BeH₂ overlap explorer and table). Part 3 Your turn 3 already covers the CO diagram in #4. | 7 |
 
 Not adapted: HW 6 #5 (term symbols) and HW 7 #5 (study sheets).
+
+## Graded quizzes
+
+Q2 and Q2b (and CHE 3332 notebooks 02 and 02b) end with a **Graded Quiz** made with [JupyterQuiz](https://github.com/jmshea/jupyterquiz): multiple-choice and numerical questions, 2 points in total. The Import Packages cell installs JupyterQuiz. The quiz records answers without saying whether they are right, and the public files don't contain the answers. Students copy the answer string into the "Replace Me" cell below the quiz, save, and submit the notebook. Numbers are accepted within 2%.
 
 ## Course scripts (`scripts/`) and the GitHub repository
 

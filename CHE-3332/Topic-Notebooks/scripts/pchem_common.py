@@ -200,6 +200,62 @@ def check_function(name, func, reference, test_inputs, rtol=1e-4, atol=1e-10, hi
     return True
 
 
+QUIZZES = {}     # graded quiz questions, filled in by each course script. They never include the answers.
+
+
+def quiz_choice(question, *choices):
+    """A multiple-choice question. Choices are lettered A, B, C, ... and none is marked as correct.
+
+    The choices go in the "code" field because JupyterQuiz (2.8 to 2.9.6) leaves plain-text choices out of
+    its answer string.
+    """
+    return {"question": question, "type": "multiple_choice",
+            "answers": [{"code": f"{letter}. {text}", "correct": False, "feedback": "Answer selected."}
+                        for letter, text in zip("ABCDEFGH", choices)]}
+
+
+def quiz_number(question):
+    """A numerical question. The 2% tolerance is applied when the instructor scores the notebook."""
+    return {"question": question + " Type a number and press Enter.", "type": "numeric",
+            "answers": [{"type": "default", "feedback": "Answer entered."}]}
+
+
+def graded_quiz(quiz_id):
+    """Show a graded quiz. It records answers without saying whether they are right."""
+    try:
+        from jupyterquiz import display_quiz
+    except ImportError:
+        print("JupyterQuiz isn't installed. Run the Import Packages cell at the top, then run this cell again.")
+        return
+    questions = [dict(q, question=f"{i}. {q['question']}") for i, q in enumerate(QUIZZES[quiz_id], 1)]
+    neutral = {"--jq-incorrect-color": "#345995", "--jq-multiple-choice-bg": "#30343b", "--jq-numeric-bg": "#30343b"}
+    from IPython.display import HTML, display
+    display(HTML("<style>.MCButton .QuizCode :is(pre, code) {background: transparent !important; "
+                 "color: inherit !important; font-family: inherit !important}</style>"))
+    display_quiz(questions, shuffle_answers=False, preserve_responses=True, max_width=760, colors=neutral)
+
+
+def check_plot(ax, lines=1, shaded=False, name="your plot"):
+    """Check the parts of a student's plot: enough curves, both axis labels, a legend (and a shaded region)."""
+    if not ax.lines and not ax.collections:
+        print(f"⏳ {name}: nothing drawn yet.")
+        return False
+    missing = []
+    if len(ax.lines) < lines:
+        missing.append(f"at least {lines} curves (found {len(ax.lines)})")
+    if shaded and not ax.collections:
+        missing.append("a shaded region (ax.fill_between)")
+    if not ax.get_xlabel().strip():
+        missing.append("an x-axis label")
+    if not ax.get_ylabel().strip():
+        missing.append("a y-axis label")
+    if ax.get_legend() is None:
+        missing.append("a legend (give each curve a label, then call ax.legend())")
+    print(f"❌ {name} still needs: " + ", ".join(missing) + "." if missing
+          else f"✅ {name}: curves, axis labels and legend are all there.")
+    return not missing
+
+
 def done(func, *test_args):
     """True if your function runs and returns a number (used to skip plots until you finish)."""
     try:
