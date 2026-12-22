@@ -4,10 +4,11 @@ Interactive Python notebooks that go with the Physical Chemistry II homework set
 
 | # | Notebook | Homework | Topics |
 |---|---|---|---|
-| 01 | [Kinetics: rate laws](01_Kinetics_Rate_Laws.ipynb) | HW 3, Problem 2 | integrated rate laws, half-life vs. lifetime, order from linearized plots |
+| 01 | [Rate laws](01_Kinetics_Rate_Laws.ipynb) | HW 3, Problem 2 | integrated rate laws, half-life vs. lifetime, order from linear fits, graded quiz |
 | 02 | [Numerical kinetics](02_Numerical_Kinetics.ipynb) | HW 3, Problem 1 | Euler's method, `solve_ivp`, B → J → K exact vs. steady state, graded quiz |
 | 02b | [Rate laws and temperature](02b_Rate_Laws_and_Temperature.ipynb) | HW 3, Problems 3, 4 | initial rates, Arrhenius plot, optional Eyring plot, graded quiz |
-| 03 | [Reaction mechanisms](03_Kinetics_Mechanisms.ipynb) | HW 4 kinetics, Problems 5–9 | text-based mechanism simulator, SSA vs. pre-equilibrium, Michaelis–Menten fitting, chain reactions, measuring orders from virtual experiments |
+| 03 | [Reaction mechanisms](03_Kinetics_Mechanisms.ipynb) | HW 4, Problems 6, 9 | mechanism simulator, steady state vs. pre-equilibrium, designing a mechanism, graded quiz |
+| 03b | [Chain reactions and enzymes](03b_Chain_Reactions_and_Enzymes.ipynb) | HW 4, Problems 7, 8 | order from log-log plots, radical chain reaction, Michaelis–Menten fitting, graded quiz |
 | 04 | [Phase equilibria](04_Phase_Equilibria.ipynb) | HW 4 (phase diagrams) | μ vs. T, Δμ from T and P, Clapeyron phase diagram builder, Clausius–Clapeyron fit with 95% CI |
 | 05 | [Solutions](05_Solutions.ipynb) | HW 5 | Raoult's law and lever rule, T–x diagrams and azeotropes (Margules model, distillation plates), activities on Raoult and Henry bases, partial molar volumes, colligative properties |
 | 06 | [From solutions to materials](06_Solutions_to_Materials.ipynb) | HW 5 extension | regular-solution model, miscibility gap (binodal/spinodal), Cahn–Hilliard spinodal decomposition, eutectic phase diagram and cooling curves |
@@ -17,9 +18,9 @@ Interactive Python notebooks that go with the Physical Chemistry II homework set
 
 Exercises use practice molecules and data sets that parallel the homework, so students can check their method here and then apply it to the assigned problems.
 
-## Model notebooks: 02 and 02b
+## Model notebooks: 01 to 03b
 
-These two use the format planned for the rest of the series. Each one takes 30–60 minutes and has a working plot cell to read, a function, a pandas step, a plot that students write and label, and a short [JupyterQuiz](https://github.com/jmshea/jupyterquiz) section that is graded. Their sliders and self-checks are in [`scripts/`](scripts/), and a loader cell downloads them. The quiz records answers without saying whether they are right; students copy the answer string into the "Replace Me" cell, save, and submit the notebook.
+The five kinetics notebooks use the format planned for the rest of the series. Each one takes 30–60 minutes and has a working plot cell to read, a function, a pandas step, a plot that students write and label, and a short [JupyterQuiz](https://github.com/jmshea/jupyterquiz) section that is graded. Their sliders and self-checks are in [`scripts/`](scripts/), and a loader cell downloads them. The quiz records answers without saying whether they are right; students copy the answer string into the "Replace Me" cell, save, and submit the notebook.
 
 ## Running the notebooks
 
