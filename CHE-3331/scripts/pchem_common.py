@@ -235,6 +235,12 @@ def graded_quiz(quiz_id):
     display_quiz(questions, shuffle_answers=False, preserve_responses=True, max_width=760, colors=neutral)
 
 
+def check_column(table, name, expected, rtol=1e-3, atol=0, hint=""):
+    """check_value for a table column. It counts as not started if the column is missing or holds ... values."""
+    todo = table is ... or name not in table or any(v is ... for v in table[name])
+    return check_value(f"column {name}", ... if todo else table[name], expected, rtol=rtol, atol=atol, hint=hint)
+
+
 def check_plot(ax, lines=1, shaded=False, name="your plot"):
     """Check the parts of a student's plot: enough curves, both axis labels, a legend (and a shaded region)."""
     if not ax.lines and not ax.collections:

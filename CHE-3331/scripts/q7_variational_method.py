@@ -1,14 +1,16 @@
 """
-q7_variational_method.py: course script for the notebook "The Variational Method: From the H Atom to H₂".
+q7_variational_method.py: course script for Notebook Q7, "The Variational Method: From the H Atom to H₂".
 Loaded in the notebook with:  %run q7_variational_method.py
 Students do not need to read or edit this file.
 """
 from pchem_common import *
-from pchem_common import _run_in_notebook, _todo
+from pchem_common import _run_in_notebook
 
 from scipy.optimize import minimize_scalar
 from scipy.special import erf
-HARTREE_TO_KCAL = 627.5095
+import pandas as pd
+
+HARTREE_TO_KJ = 2625.4996   # kJ/mol
 
 def _E_gauss(alpha):
     return 1.5 * alpha - 2 * np.sqrt(2 * alpha / np.pi)
@@ -64,19 +66,6 @@ def explore_gauss():
     _run_in_notebook(_CODE_explore_gauss)
 
 
-# ---- check_1_1() ----
-_CODE_check_1_1 = r'''
-check_function("E_gauss", E_gauss, _E_gauss, [0.1, 0.2829, 1.0], rtol=1e-8)
-check_value("best α", alpha_best, 8 / (9 * np.pi), rtol=1e-4)
-check_value("best E (hartree)", E_best, -4 / (3 * np.pi), rtol=1e-6)
-if E_best is not ...:
-    print(f"error vs. exact: {(E_best + 0.5) * 27.211:.2f} eV  ({(E_best + 0.5) / 0.5 * 100:.1f}%)")
-'''
-
-def check_1_1():
-    _run_in_notebook(_CODE_check_1_1)
-
-
 # ---- explore_H2() ----
 _CODE_explore_H2 = r'''
 def _explore_H2_plot(R=1.4):
@@ -84,7 +73,7 @@ def _explore_H2_plot(R=1.4):
     a1, a3 = _alpha_min(R, 1), _alpha_min(R, 3)
     x, z = np.meshgrid(np.linspace(-3, 3, 200), np.linspace(-3.5, 3.5, 200))
     fig, axes = plt.subplots(1, 3, figsize=(16, 5.2))
-    axes[0].plot(a, W(a, R, 1), label="bonding (mul 1)"); axes[0].plot(a, W(a, R, 3), label="antibonding (mul 3)")
+    axes[0].plot(a, W(a, R, 1), label="bonding"); axes[0].plot(a, W(a, R, 3), label="antibonding")
     axes[0].plot(a1, W(a1, R, 1), "ko"); axes[0].plot(a3, W(a3, R, 3), "ko")
     axes[0].axvline(_ALPHA_H, color="gray", ls=":", label=rf"$\alpha_H$ = {_ALPHA_H:.3f}")
     axes[0].set_xlabel(r"$\alpha$ ($a_0^{-2}$)"); axes[0].set_ylabel(r"$W$ ($E_h$)"); axes[0].legend(loc="lower right", fontsize=10)
@@ -102,20 +91,38 @@ def explore_H2():
     _run_in_notebook(_CODE_explore_H2)
 
 
+# ---- check_1_1() ----
+_CODE_check_1_1 = r'''
+check_function("E_gauss", E_gauss, _E_gauss, [0.1, 0.2829, 1.0], hint="Both terms are in hartree. Only alpha is inside the square root with 2 and pi.")
+check_value("alpha_best", alpha_best, _ALPHA_H, rtol=2e-3)
+check_value("E_best (hartree)", E_best, _E_H, rtol=1e-4)
+check_plot(ax, lines=2)
+'''
+
+def check_1_1():
+    _run_in_notebook(_CODE_check_1_1)
+
+
 # ---- check_2_1() ----
 _CODE_check_2_1 = r'''
-if E_bond is not ... and E_anti is not ...:
-    plt.figure(figsize=(8, 5.5))
-    plt.plot(Rs, (E_bond - 2 * _E_H) * HARTREE_TO_KCAL, label="bonding (singlet)")
-    plt.plot(Rs, (E_anti - 2 * _E_H) * HARTREE_TO_KCAL, label="antibonding (triplet)")
-    plt.axhline(0, color="k", lw=0.6); plt.ylim(-110, 150)
-    plt.xlabel(r"$R$ ($a_0$)"); plt.ylabel(r"$E - 2E_H$ (kcal mol$^{-1}$)"); plt.legend(loc="upper right"); plt.show()
-    print(f"R_eq = {R_eq:.3f} bohr = {R_eq * 0.529177:.3f} Å,   De = {De_kcal:.1f} kcal/mol")
-
-_ref = _pes(Rs)
-check_value("R_eq (bohr)", R_eq, Rs[np.argmin(_ref)], atol=0.021)
-check_value("De (kcal/mol)", De_kcal, (2 * _E_H - _ref.min()) * HARTREE_TO_KCAL, rtol=1e-3)
+_b, _a = _pes(curve["R (a0)"], 1), _pes(curve["R (a0)"], 3)
+check_function("lowest_energy", lowest_energy, lambda R, mul: _pes([R], mul)[0], [(1.4, 1), (2.0, 3)], rtol=1e-4, hint="Add the repulsion of the nuclei, 1/R, to the minimum of W.")
+check_column(curve, "bonding", (_b - 2 * _E_H) * HARTREE_TO_KJ, atol=0.5, hint="Subtract the energy of two separate atoms, 2 * E_best, and convert to kJ/mol.")
+check_column(curve, "antibonding", (_a - 2 * _E_H) * HARTREE_TO_KJ, atol=0.5)
+check_value("R_eq (a0)", R_eq, curve["R (a0)"][np.argmin(_b)], atol=0.03)
+check_value("D_e (kJ/mol)", D_e, (2 * _E_H - _b.min()) * HARTREE_TO_KJ, rtol=3e-3, hint="It is positive: the depth of the well.")
+check_plot(ax, lines=2)
 '''
 
 def check_2_1():
     _run_in_notebook(_CODE_check_2_1)
+
+
+# ---- graded quiz (questions only; the instructor holds the answers) ----
+QUIZZES["Q7"] = [
+    quiz_number("What energy, in hartree, does the Gaussian guess give for the hydrogen atom with α = 0.600? Include the sign."),
+    quiz_number("What total energy does the model give for bonding H₂ at R = 2.50 a0, relative to two separate atoms? Give it in kJ/mol and include the sign."),
+    quiz_choice("A trial wavefunction for hydrogen gives an energy of −0.46 hartree. Another gives −0.48 hartree. Which statement is true?",
+                "The second one is closer to the true energy", "The first one is closer to the true energy", "Both are below the true energy", "You can't tell without the exact answer"),
+    quiz_choice("Where does the bonding wavefunction of H₂ put more electron density than the antibonding one?", "Far from both nuclei", "On one nucleus only", "Between the nuclei", "Nowhere, the densities are equal"),
+]
