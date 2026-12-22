@@ -15,6 +15,7 @@ Interactive Python notebooks that go with the Physical Chemistry II homework set
 | 07 | [Molecular symmetry in 3D](07_Molecular_Symmetry.ipynb) | HW 6, Problems 1–3 | ASE molecules and 3D viewer, symmetry operations as matrices, automatic point-group assignment, symmetry and polarity |
 | 08 | [Group theory for vibrations](08_Group_Theory_Vibrations.ipynb) | HW 7, Problem 7 | character tables, Γ₃N from unmoved atoms, reduction formula, IR/Raman activity, projected displacement patterns |
 | 09 | [Spectroscopy](09_Spectroscopy.ipynb) | HW 6, Problems 4–6; HW 7 | rotational constants and spectra, fitting B and D, isotopologue bond lengths, force constants, Morse oscillator, P/R branches, rotational Raman and nuclear spin statistics, line shapes, perturbation theory check |
+| 10 | [Rotational spectra from structures](10_Rotational_Spectra_from_Structures.ipynb) | HW 6, Problem 6; HW 7, Problems 1, 2, 6, 8 | ASE structures, moments of inertia, unit conversion, absorption and Raman line spectra, bond lengths from isotopologues, graded quiz (installs `ase` itself) |
 
 Exercises use practice molecules and data sets that parallel the homework, so students can check their method here and then apply it to the assigned problems.
 

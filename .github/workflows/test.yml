@@ -46,3 +46,11 @@ jobs:
             fi
           done
           exit $status
+      - name: Run CHE 3332 notebook 10 top to bottom
+        env:
+          PCHEM_TEST: "1"
+          MPLBACKEND: module://matplotlib_inline.backend_inline
+        run: |
+          work="$RUNNER_TEMP/notebook-10"; mkdir -p "$work"
+          cp CHE-3332/Homework-Notebooks/10_*.ipynb "$work/Student.ipynb"; cp CHE-3332/Homework-Notebooks/scripts/*.py "$work/"
+          cd "$work" && jupyter nbconvert --to notebook --execute Student.ipynb --output run.ipynb --ExecutePreprocessor.timeout=600
