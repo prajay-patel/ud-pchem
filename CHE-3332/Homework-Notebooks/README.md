@@ -14,12 +14,13 @@ Interactive Python notebooks that go with the Physical Chemistry II homework set
 | 07 | [Molecular symmetry in 3D](07_Molecular_Symmetry.ipynb) | HW 6, Problems 1–3 | ASE molecules and 3D viewer, symmetry operations as matrices, automatic point-group assignment, symmetry and polarity |
 | 08 | [Group theory for vibrations](08_Group_Theory_Vibrations.ipynb) | HW 7, Problem 7 | character tables, Γ₃N from unmoved atoms, reduction formula, IR/Raman activity, projected displacement patterns |
 | 09 | [Spectroscopy](09_Spectroscopy.ipynb) | HW 6, Problems 4–6; HW 7 | rotational constants and spectra, fitting B and D, isotopologue bond lengths, force constants, Morse oscillator, P/R branches, rotational Raman and nuclear spin statistics, line shapes, perturbation theory check |
+| 11 | [Perturbation theory and MP2](11_Perturbation_Theory_and_MP2.ipynb) | HW 6, Problem 5 | modified harmonic oscillators, first- and second-order corrections against exact energies, MP2 for H₂ with Psi4, graded quiz |
 
 Exercises use practice molecules and data sets that parallel the homework, so students can check their method here and then apply it to the assigned problems.
 
-## Model notebooks: 02 and 02b
+## Model notebooks: 02, 02b and 11
 
-These two use the format planned for the rest of the series. Each one takes 30–60 minutes and has a working plot cell to read, a function, a pandas step, a plot that students write and label, and a short [JupyterQuiz](https://github.com/jmshea/jupyterquiz) section that is graded. Their sliders and self-checks are in [`scripts/`](scripts/), and a loader cell downloads them. The quiz records answers without saying whether they are right; students copy the answer string into the "Replace Me" cell, save, and submit the notebook.
+These use the format planned for the rest of the series. Each one takes 30–60 minutes and has a working plot cell to read, a function, a pandas step, a plot that students write and label, and a short [JupyterQuiz](https://github.com/jmshea/jupyterquiz) section that is graded. Their sliders and self-checks are in [`scripts/`](scripts/), and a loader cell downloads them. The quiz records answers without saying whether they are right; students copy the answer string into the "Replace Me" cell, save, and submit the notebook.
 
 ## Running the notebooks
 
@@ -28,5 +29,7 @@ Open a notebook in JupyterLab (or Google Colab) and run the cells from the top w
 ```
 %pip install ase
 ```
+
+Part 3 of Notebook 11 needs Psi4, which is available on ChemCompute JupyterHub.
 
 The boxed text (hints, exercises, questions) uses MyST admonition syntax, which renders in JupyterLab with the `jupyterlab-myst` extension and on Jupyter Book sites.

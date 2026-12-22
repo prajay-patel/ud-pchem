@@ -17,7 +17,7 @@ jobs:
       - name: Install packages
         run: pip install numpy scipy pandas matplotlib ipywidgets nbformat nbconvert ipykernel
       - name: Run the CHE 3331 notebooks and CHE 3332 notebooks 02 and 02b top to bottom
-        # Q8 needs Psi4, so it is skipped here. Each notebook runs in a scratch folder with the
+        # Q8 and CHE 3332 notebook 11 need Psi4, so they are skipped here. Each notebook runs in a scratch folder with the
         # course scripts copied next to it, so the loader cell uses this branch's scripts.
         env:
           PCHEM_TEST: "1"
