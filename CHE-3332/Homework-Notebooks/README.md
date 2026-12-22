@@ -21,10 +21,11 @@ Interactive Python notebooks that go with the Physical Chemistry II homework set
 | 09 | [Vibrational spectroscopy](09_Spectroscopy.ipynb) | HW 7, Problems 3–5 | force constants and bond order, isotopes, Morse oscillator, HCl band, graded quiz |
 | 09b | [Line shapes and perturbation theory](09b_Line_Shapes.ipynb) | HW 6, Problems 4, 5 | Gaussian and Lorentzian lines, Doppler and lifetime widths, testing first-order perturbation theory, graded quiz |
 | 10 | [Rotational spectra from structures](10_Rotational_Spectra_from_Structures.ipynb) | HW 6, Problem 6; HW 7, Problems 1, 2, 6, 8 | ASE structures, moments of inertia, unit conversion, absorption and Raman line spectra, bond lengths from isotopologues, graded quiz |
+| 11 | [Perturbation theory and MP2](11_Perturbation_Theory_and_MP2.ipynb) | HW 6, Problem 5 | modified harmonic oscillators, first- and second-order corrections against exact energies, MP2 for H₂ with Psi4, graded quiz |
 
 Exercises use practice molecules and data sets that parallel the homework, so students can check their method here and then apply it to the assigned problems.
 
-## Model notebooks: 01 to 10
+## Model notebooks: 01 to 11
 
 All of these notebooks use the same format. Each one takes 30–60 minutes and has a working plot cell to read, a function, a pandas step, a plot that students write and label, and a short [JupyterQuiz](https://github.com/jmshea/jupyterquiz) section that is graded. Their sliders and self-checks are in [`scripts/`](scripts/), and a loader cell downloads them. The quiz records answers without saying whether they are right; students copy the answer string into the "Replace Me" cell, save, and submit the notebook.
 
@@ -35,5 +36,7 @@ Open a notebook in JupyterLab (or Google Colab) and run the cells from the top w
 ```
 %pip install ase
 ```
+
+Part 3 of Notebook 11 needs Psi4, which is available on ChemCompute JupyterHub.
 
 The boxed text (hints, exercises, questions) uses MyST admonition syntax, which renders in JupyterLab with the `jupyterlab-myst` extension and on Jupyter Book sites.
