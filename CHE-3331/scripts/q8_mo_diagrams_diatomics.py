@@ -52,7 +52,7 @@ try:
     PSI4_OK = True
 except ImportError:
     PSI4_OK = False
-    print("❌ Psi4 is not available. Run this notebook on ChemCompute JupyterHub.")
+    print("[Not yet] Psi4 is not available. Run this notebook on ChemCompute JupyterHub.")
 
 _LABELS = {"Ag": "σg", "B1u": "σu", "B2u": "πu", "B3u": "πu", "B2g": "πg", "B3g": "πg", "B1g": "δg", "Au": "δu",
            "A1": "σ", "B1": "π", "B2": "π", "A2": "δ"}

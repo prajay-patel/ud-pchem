@@ -166,7 +166,7 @@ def check_3_1():
 _CODE_check_3_2 = r'''
 for name, d in [("d_plus", d_plus), ("d_minus", d_minus)]:
     if d is ...:
-        print(f"⏳ {name}: not done yet."); continue
+        print(f"[To do] {name}: not done yet."); continue
     real = np.abs(np.imag(d)).max() < 1e-12
     match = [REAL_NAMES[(2, m)] for m in range(-2, 3) if np.allclose(np.real(d), Y_real(2, m, TH2, PH2), atol=1e-10)]
     check_property(name + " is real", real, f"{name} is real everywhere.", f"{name} still has an imaginary part.")

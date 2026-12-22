@@ -133,7 +133,7 @@ def _works(func, *args):
     except Exception:
         return False
 
-_WAIT = "⏳ The plot appears once your functions above work."
+_WAIT = "[To do] The plot appears once your functions above work."
 
 
 # ================================================================== Part 1
@@ -244,7 +244,7 @@ def check_2_1():
                    rtol=1e-4, hint="m must be converted from amu to kg (multiply by amu); V is in m³")
     q, N = _get("q_Ar"), _get("N_Ar")
     if _todo(q) or _todo(N):
-        print("⏳ q_Ar and N_Ar: not done yet.")
+        print("[To do] q_Ar and N_Ar: not done yet.")
         return
     check_property("q_Ar", np.isclose(float(q), _q_trans(39.948, 298.15, 1e-3), rtol=1e-3),
                    "q_Ar is the translational partition function of Ar in 1.00 L at 298.15 K.",

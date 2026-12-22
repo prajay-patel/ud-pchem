@@ -1,6 +1,6 @@
 # Homework Companion Notebooks (CHE 3332)
 
-Interactive Python notebooks that go with the Physical Chemistry II homework sets. Each one mixes short background, sliders to explore a model, ✏️ exercises with instant self-checks (✅ / ❌ / ⏳), and ❓ questions with a 📝 response box.
+Interactive Python notebooks that go with the Physical Chemistry II homework sets. Each one mixes short background, sliders to explore a model, ✏️ exercises with instant self-checks ([OK] / [Not yet] / [To do]), and ❓ questions with a 📝 response box.
 
 | # | Notebook | Homework | Topics |
 |---|---|---|---|

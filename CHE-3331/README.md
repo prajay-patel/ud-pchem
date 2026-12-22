@@ -50,10 +50,10 @@ Students see one line per interactive cell (`explore_series()`) and one line at 
 
 ## How the self-checks work now
 
-The checks no longer print expected values, so students can't copy an answer from a ❌ message. There are three kinds:
+The checks no longer print expected values, so students can't copy an answer from a [Not yet] message. There are three kinds:
 - **Consistency checks** (`check_consistency`): compare the student's *hand* answer from the paper homework with the student's *own* code result. Both have to agree, and neither is revealed.
 - **Property checks** (`check_property`, `check_derivative`, `check_function`): test whether the student's result behaves correctly (normalization, a finite-difference derivative, matching a hidden reference function at test points, a straight-line fit with slope R_H, and so on).
-- **Hidden-value checks** (`check_value`, `check_hidden`): print only ✅ or ❌. The reference values are in the script, not the notebook.
+- **Hidden-value checks** (`check_value`, `check_hidden`): print only [OK] or [Not yet]. The reference values are in the script, not the notebook.
 
 The scripts are readable Python, so a determined student could still find a reference value. The checks guide students rather than secure the answers; the points come from the written responses and the hand work.
 
@@ -73,7 +73,7 @@ Plots have no titles. Information goes in text boxes inside the plot window (`pl
 
 **Each notebook contains:**
 - 🎛️ **Explore** cells: ipywidgets sliders and dropdowns. Without ipywidgets, each plot is drawn once with default values.
-- 💻 **Your turn** cells: students replace `...` with their own code. Self-check cells print ✅ (correct), ❌ (with a hint) or ⏳ (not started). Plots that depend on a student's code wait until that code works, so "Run All" never crashes.
+- 💻 **Your turn** cells: students replace `...` with their own code. Self-check cells print [OK] (correct), [Not yet] (with a hint) or [To do] (not started). Plots that depend on a student's code wait until that code works, so "Run All" never crashes.
 - ✍️ **Answer boxes** in MyST admonitions. ⭐ marks optional *Going further* questions for stronger or upper-level students.
 
-**Testing:** every notebook was run top to bottom in both versions, with the scripts loaded, using Psi4 1.11 and SciPy 1.17. In the instructor keys every check passes, and the unedited student versions run without errors (every check shows ⏳).
+**Testing:** every notebook was run top to bottom in both versions, with the scripts loaded, using Psi4 1.11 and SciPy 1.17. In the instructor keys every check passes, and the unedited student versions run without errors (every check shows [To do]).

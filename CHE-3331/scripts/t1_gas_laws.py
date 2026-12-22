@@ -36,7 +36,7 @@ def verify_critical_point(Vc, Tc, Pc):
         try:
             v, t, p = float(Vc(a, b)), float(Tc(a, b)), float(Pc(a, b))
         except Exception:
-            print("⏳ Your Vc, Tc and Pc functions aren't finished yet.")
+            print("[To do] Your Vc, Tc and Pc functions aren't finished yet.")
             return None
         h = 1e-4 * v
         P = lambda V: _P_vdw(V, t, 1, a, b)
@@ -48,8 +48,8 @@ def verify_critical_point(Vc, Tc, Pc):
         rows.append({"gas": gas, "(V/P)·dP/dV at your point": round(d1, 6),
                      "(V²/P)·d²P/dV² at your point": round(d2, 5), "P_vdW(Vc, Tc) = Pc?": same})
     display(pd.DataFrame(rows).set_index("gas"))
-    print("✅ Both derivatives vanish and P_vdW(Vc, Tc) = Pc for every gas: your formulas describe the critical point."
-          if all_ok else "❌ At least one condition fails. Find the column that isn't ≈ 0 (or isn't True) and recheck that step.")
+    print("[OK] Both derivatives vanish and P_vdW(Vc, Tc) = Pc for every gas: your formulas describe the critical point."
+          if all_ok else "[Not yet] At least one condition fails. Find the column that isn't ≈ 0 (or isn't True) and recheck that step.")
     a, b = VDW.loc["CO2"]
     v, t, p = Vc(a, b), Tc(a, b), Pc(a, b)
     V = np.linspace(1.5 * b, 12 * b, 600)

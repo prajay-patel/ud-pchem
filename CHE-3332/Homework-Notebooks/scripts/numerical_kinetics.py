@@ -88,11 +88,11 @@ def check_2_1():
 # ---- check_2_2() ----
 _CODE_check_2_2 = r'''
 if df is ...:
-    print("⏳ df: not done yet.")
+    print("[To do] df: not done yet.")
 elif not {"t", "B", "J", "K"} <= set(df.columns):
-    print(f"❌ df: it needs the columns t, B, J and K, but has {list(df.columns)}.")
+    print(f"[Not yet] df: it needs the columns t, B, J and K, but has {list(df.columns)}.")
 elif len(df) != len(times):
-    print("❌ df: it should have one row for every time in `times`. Did you pass t_eval=times?")
+    print("[Not yet] df: it should have one row for every time in `times`. Did you pass t_eval=times?")
 else:
     for _name, _ref in zip("BJK", _exact(np.asarray(df["t"]), k1, k2)):
         check_value(f"column {_name}", df[_name], _ref, rtol=1e-4, atol=1e-4, hint="Check the starting concentrations and args.")
@@ -108,7 +108,7 @@ _CODE_check_2_3 = r'''
 check_property("total", None if total is ... else np.allclose(total, 1.0, atol=1e-5),
                "total: B + J + K is constant, so mass is conserved.", "total: B + J + K should stay at 1.0 M at every time.")
 if t_max_numeric is ...:
-    print("⏳ t_max_numeric: not done yet.")
+    print("[To do] t_max_numeric: not done yet.")
 else:
     check_value("t_max_numeric", t_max_numeric, np.log(k1 / k2) / (k1 - k2), rtol=0.01,
                 hint="Use the row number from idxmax() to look up a value in the t column.")

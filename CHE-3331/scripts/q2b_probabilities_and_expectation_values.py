@@ -145,7 +145,7 @@ def check_3_1():
 _CODE_explore_measurement = r'''
 def _explore_measurement_plot(N=10):
     if P is ...:
-        print("⏳ Finish Exercise 3.1 first, then run this cell again."); return
+        print("[To do] Finish Exercise 3.1 first, then run this cell again."); return
     outcomes = np.random.default_rng(1).choice(E_levels, size=N, p=P / P.sum())
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(14, 5))
     pos = np.arange(len(E_levels))
